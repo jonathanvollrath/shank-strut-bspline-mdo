@@ -1,0 +1,120 @@
+project:
+  name: "cantilever-verification"
+  author: "Jonathan Vollrath"
+  heading: "Cantilever verification analysis"
+
+units:
+  length: mm
+  force: N
+  stress: MPa
+  mass: kg
+
+geometry:
+  symmetry:
+    uses_symmetry: false
+    symmetry_axis: "none (full model, root fully clamped)"
+  thickness: 2.0 # mm, out-of-plane thickness of the C3D6 wedge mesh
+
+  # Scenario inputs (resolved relative to the project root); the shank
+  # strut defaults are used when these keys are absent.
+  control_points_csv: data/user/cantilever_control_net.csv
+  holes_csv: null # hole-free scenario
+
+  # The boundary curve group on the x = boundary_x_value plane. For the
+  # shank strut this stays "symmetry_curve"; here it is the clamped
+  # root edge.
+  boundary_group_name: root
+  boundary_x_value: 0.0
+
+  control_points:
+    columns:
+      - surface_id
+      - u_index
+      - v_index
+      - point_id
+      - x
+      - y
+      - z
+      - is_design_var
+      - u_tag
+      - v_tag
+
+  surface_definition:
+    type: "bicubic B-spline surface using Cox de Boor recursion"
+    u_degree: 3
+    v_degree: 3
+    knot_vector_u: [0, 0, 0, 0, 1, 1, 1, 1]
+    knot_vector_v: [0, 0, 0, 0, 1, 1, 1, 1]
+
+analysis:
+  samples: # only used for interactive surface visualization
+    u_samples: 40
+    v_samples: 12
+
+  mesh:
+    # Structured transfinite mesh of the test document: 180 x 12 cells,
+    # 2353 nodes, 4320 triangles, node exactly at the tip center
+    # (300, 0, 0). ny must be even for the tip-center node.
+    transfinite:
+      nx: 180
+      ny: 12
+
+    size: # kept for mesh option parity; transfinite ignores sizes
+      default: 5.0
+      minimum: 0.5
+      maximum: 10.0
+
+    algorithm:
+      surface: 6
+
+    options:
+      optimize: false # keep nodes on the exact parametric grid
+      curvature_based: false
+
+  material:
+    name: "ALUMINUM"
+    youngs_modulus: 70000.0 # MPa (N/mm^2)
+    poissons_ratio: 0.3
+    density: 2.7e-9 # tonne/mm^3 for the mm-N-MPa system; unused
+
+  loads:
+    tip_load:
+      type: node_point_load # direct nodal load, no coupling
+      position: [300.0, 0.0, 0.0] # tip center node
+      magnitude: 5.0 # N
+      direction: [0, -1, 0] # downward (in-plane)
+      nset: tip # NSET name for the *NODE PRINT output
+
+  constraints:
+    root:
+      node_group: root # NSET of the x = 0 edge (bottom and top wedge nodes)
+      dofs: [1, 2, 3] # fully clamped root, translations
+
+  # .frd field output (visualization) and .dat *NODE PRINT output
+  # (node-number-keyed results for the optimization loop and the
+  # analytical stiffness sensitivity work).
+  output_requests:
+    node_file: [U]
+    el_file: [S, E]
+    node_print:
+      - nset: tip
+        variables: [U]
+      - nset: root
+        variables: [RF]
+      - nset: structure_nodes
+        variables: [U]
+
+solver:
+  name: "CalculiX (ccx)"
+  executable: "C:/Users/Jonathan Vollrath/AppData/Local/Programs/calculix/ccx.exe" # copied from config.yaml
+  timeout: 600 # seconds allowed per analysis run
+
+optimization:
+  parameterization:
+    variable: p
+    axis: y # only vertical control-point motion
+    rule: linear_ramp_v # dy/dp = 2*j/(n_v - 1) - 1 on design points
+  bounds: [-2.0, 2.0] # mm
+  initial: 0.0
+  method: L-BFGS-B
+  fd_step: 1.0e-3 # mm, central-difference step

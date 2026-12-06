@@ -1,3 +1,5 @@
+import argparse
+
 import gmsh
 import numpy as np
 
@@ -18,7 +20,7 @@ from src.fea.results import extract_results, visualize_deformation
 from src.mesh.solid_mesh import build_solid_wedge_mesh, write_solid_mesh_inp
 
 
-def main():
+def main(visualize: bool = True, interactive: bool = True):
     # Load mesh configuration from config.yaml
     mesh_config = load_mesh_config()
     # Load control points from CSV
@@ -43,7 +45,8 @@ def main():
     hole_defs = load_holes_from_csv()
     projected_holes = project_holes(prim_surface, hole_defs)
 
-    visualize_shank_strut(surface_eval_pts, ctrl_net, hole_definitions=hole_defs, projected_holes=projected_holes)
+    if visualize:
+        visualize_shank_strut(surface_eval_pts, ctrl_net, hole_definitions=hole_defs, projected_holes=projected_holes)
 
     # Recreate BSplineSurface using Gmsh
     gmsh.initialize()
@@ -179,12 +182,27 @@ def main():
             if results.max_von_mises is not None:
                 print(f"  Max von Mises stress: {results.max_von_mises:.6g} MPa at results node index {results.max_von_mises_node}")
 
-            visualize_deformation(results.vtu_file)
+            if visualize:
+                visualize_deformation(results.vtu_file)
 
-        gmsh.fltk.run()
+        if interactive:
+            gmsh.fltk.run()
 
     finally:
         gmsh.finalize()
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Shank strut pipeline (control net -> mesh -> CalculiX)"
+    )
+    parser.add_argument(
+        "--no-visualize", action="store_true",
+        help="skip the blocking pyvista visualizations",
+    )
+    parser.add_argument(
+        "--no-gui", action="store_true",
+        help="skip the blocking gmsh fltk GUI",
+    )
+    args = parser.parse_args()
+
+    main(visualize=not args.no_visualize, interactive=not args.no_gui)

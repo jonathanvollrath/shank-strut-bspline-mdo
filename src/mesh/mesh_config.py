@@ -3,6 +3,7 @@ import yaml
 import gmsh
 from dataclasses import dataclass
 from src.settings import load_config
+from src.mesh.transfinite import TransfiniteSpec
 
 @dataclass(frozen=True)
 class MeshConfig:
@@ -12,6 +13,7 @@ class MeshConfig:
     surface_algorithm: int
     optimize: bool
     curvature_based: bool
+    transfinite: TransfiniteSpec | None = None
 
 def load_mesh_config(config=load_config()):
 
@@ -38,6 +40,17 @@ def load_mesh_config(config=load_config()):
             "mesh.size.default must be between minimum and maximum"
         )
 
+    transfinite_data = mesh.get("transfinite")
+    transfinite: TransfiniteSpec | None = None
+    if transfinite_data:
+        nx = int(transfinite_data["nx"])
+        ny = int(transfinite_data["ny"])
+        if nx < 1 or ny < 1:
+            raise ValueError(
+                "mesh.transfinite intervals must be greater than zero"
+            )
+        transfinite = TransfiniteSpec(nx=nx, ny=ny)
+
     return MeshConfig(
         default_size=default_size,
         min_size=minimum_size,
@@ -47,6 +60,7 @@ def load_mesh_config(config=load_config()):
         curvature_based=bool(
             options.get("curvature_based", False)
         ),
+        transfinite=transfinite,
     )
 
 def configure_gmsh_mesh(mesh_config: MeshConfig) -> None:

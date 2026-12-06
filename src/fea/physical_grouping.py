@@ -22,10 +22,19 @@ class HolePhysicalGroup(PhysicalGroup):
 
 @dataclass(frozen=True)
 class GmshPhysicalGroups:
+    """Named physical groups used by the FEA deck.
+
+    ``symmetry`` is the boundary group lying on the x = ``x_value``
+    plane.  For the shank strut this is the symmetry edge; for the
+    cantilever verification case it is the clamped root edge (named
+    ``root`` via ``boundary_group_name``).  ``all_holes`` is None when
+    the scenario has no holes.
+    """
+
     structure: PhysicalGroup
     symmetry: PhysicalGroup
     holes_by_id: dict[str, HolePhysicalGroup]
-    all_holes: PhysicalGroup
+    all_holes: PhysicalGroup | None
 
 def sanitize_physical_name(name: str) -> str:
     sanitized = re.sub(r"[^A-Za-z0-9_]+", "_", name.strip())
@@ -118,7 +127,7 @@ def find_symmetry_curve_tags(
 
     if not symmetry_curve_tags:
         raise ValueError(
-            f"No symmetry curve tags found for surface {surface_tag} "
+            f"No boundary curve tags found for surface {surface_tag} "
             f"with hole curve tags {hole_curve_tags} on x={x_value} plane."
         )
 
@@ -126,10 +135,17 @@ def find_symmetry_curve_tags(
 
 def add_fea_physical_groups(
     surface_tag: int,
-    hole_regions: list[GmshHoleRegion],
-    x_value: float=0.0,
-    tolerance: float=1e-6,
+    hole_regions: list[GmshHoleRegion] | None = None,
+    x_value: float = 0.0,
+    tolerance: float = 1e-6,
+    boundary_group_name: str = "symmetry_curve",
 ) -> GmshPhysicalGroups:
+    """Create the physical groups used by the FEA deck.
+
+    ``hole_regions`` may be empty (or None) for hole-free scenarios such
+    as the cantilever verification case; the x = ``x_value`` boundary
+    group is then still created and named ``boundary_group_name``.
+    """
 
     gmsh.model.occ.synchronize()
 
@@ -153,7 +169,7 @@ def add_fea_physical_groups(
     holes_by_id: dict[str, HolePhysicalGroup] = {}
     all_hole_curve_tags: set[int] = set()
 
-    for hole_region in hole_regions:
+    for hole_region in (hole_regions or []):
         curve_tags = tuple(
             abs(int(tag)) for tag in hole_region.curve_tags
         )
@@ -175,17 +191,13 @@ def add_fea_physical_groups(
 
         all_hole_curve_tags.update(curve_tags)
 
-    if not all_hole_curve_tags:
-        raise ValueError(
-            "No valid hole curve tags found. "
-            "Ensure that the hole regions have valid curve tags."
+    all_holes_physical_group: PhysicalGroup | None = None
+    if all_hole_curve_tags:
+        all_holes_physical_group = add_named_physical_group(
+            dimension=1,
+            entity_tags=list(all_hole_curve_tags),
+            name="all_holes"
         )
-
-    all_holes_physical_group = add_named_physical_group(
-        dimension=1,
-        entity_tags=list(all_hole_curve_tags),
-        name="all_holes"
-    )
 
     symmetry_curve_tags = find_symmetry_curve_tags(
         surface_tag=surface_tag,
@@ -197,7 +209,7 @@ def add_fea_physical_groups(
     symmetry_physical_group = add_named_physical_group(
         dimension=1,
         entity_tags=symmetry_curve_tags,
-        name="symmetry_curve"
+        name=boundary_group_name
     )
 
     return GmshPhysicalGroups(

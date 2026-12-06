@@ -44,9 +44,10 @@ def configure_constraints(
     known_groups = {
         physical_groups.structure.name,
         physical_groups.symmetry.name,
-        physical_groups.all_holes.name,
         *(group.name for group in physical_groups.holes_by_id.values()),
     }
+    if physical_groups.all_holes is not None:
+        known_groups.add(physical_groups.all_holes.name)
 
     boundary_constraints: list[BoundaryConstraint] = []
 

@@ -19,6 +19,27 @@ class BSplineSurface:
         return BSpline.design_matrix(v_samples, self.knot_v, self.deg_v)
 
     def basis_derivative(self, samples, knots, degree):
+        """Derivative of the B-spline basis functions w.r.t. the parameter.
+
+        The derivatives of the degree-``degree`` basis functions form
+        the degree ``(degree - 1)`` spline space on the reduced knot
+        vector ``knots[1:-1]``:
+
+            dN_{i,p}/dx = sum_j C[j, i] * N^{red}_{j, p-1},
+            C[j, i] = p * (delta_{j+1,i} - delta_{j,i})
+                      / (t[j+p+1] - t[j+1]).
+
+        Evaluating the lower-degree basis on the reduced (properly
+        clamped) knot vector is exactly equivalent to the textbook
+        recurrence on the full knot vector, and avoids a scipy
+        ``design_matrix`` limitation: for over-clamped knot vectors
+        (endpoint multiplicity greater than ``degree + 1``, which
+        every clamped tensor-product surface has for its lower-degree
+        spaces) the full-vector evaluation returns all zeros at the
+        right endpoint, silently zeroing every surface derivative at
+        ``u = 1`` / ``v = 1``.
+        """
+
         samples = np.atleast_1d(samples).astype(float)
         knots = np.asarray(knots, dtype=float)
 
@@ -27,25 +48,24 @@ class BSplineSurface:
         if degree == 0:
             return np.zeros((len(samples), n_basis))
 
+        p = degree
+        reduced_knots = knots[1:-1]
+        n_reduced = n_basis - 1
+
         lower_basis = BSpline.design_matrix(
             samples,
-            knots,
-            degree - 1,
+            reduced_knots,
+            p - 1,
         ).toarray()
 
-        dB = np.zeros((len(samples), n_basis))
+        coefficients = np.zeros((n_reduced, n_basis))
+        for j in range(n_reduced):
+            denominator = knots[j + p + 1] - knots[j + 1]
+            if denominator != 0.0:
+                coefficients[j, j + 1] += p / denominator
+                coefficients[j, j] -= p / denominator
 
-        for i in range(n_basis):
-            left_denom = knots[i + degree] - knots[i]
-            right_denom = knots[i + degree + 1] - knots[i + 1]
-
-            if left_denom != 0.0:
-                dB[:, i] += degree / left_denom * lower_basis[:, i]
-
-            if right_denom != 0.0:
-                dB[:, i] -= degree / right_denom * lower_basis[:, i + 1]
-
-        return dB
+        return lower_basis @ coefficients
 
     def basis_u_derivative(self, u_samples):
         return self.basis_derivative(u_samples, self.knot_u, self.deg_u)
