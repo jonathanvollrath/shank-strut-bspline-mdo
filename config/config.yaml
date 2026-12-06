@@ -6,13 +6,13 @@ units:
   length: mm
   force: N
   stress: MPa
-  mass: kg
+  mass: kg # SI mass unit; not used by the static analysis
 
 geometry:
   symmetry:
     uses_symmetry: true
     symmetry_axis: "z-y plane"
-  thickness: 3.0 # mm
+  thickness: 3.0 # mm, extrusion thickness of the C3D6 solid mesh
 
   control_points:
     columns:
@@ -84,9 +84,9 @@ analysis:
 
   material:
     name: "Aluminum Alloy 6061-T6"
-    youngs_modulus: 68.9e9 # Pa
+    youngs_modulus: 68900.0 # MPa (N/mm^2); 68.9 GPa - consistent with mm-N-MPa system
     poissons_ratio: 0.33
-    density: 2700 # kg/m^3
+    density: 2700 # kg/m^3 (SI); convert if ever used in the solver (mm-N-MPa would need tonne/mm^3)
 
   loads:
     bowden_attachment_load:
@@ -95,3 +95,16 @@ analysis:
       magnitude: 700.0 # N
       direction: [0, -1, 0] # downward relative to the wearer
       position: [0, 305, 53.5]
+
+  constraints:
+    symmetry:
+      node_group: "symmetry_curve" # NSET of the symmetry edge (x = 0)
+      dofs: [1] # u_x = 0 on the symmetry-plane nodes (C3D6 solids have no rotational DOFs)
+    pin:
+      node_group: "hole_ankle_rotation_axis" # NSET of the ankle pin hole
+      dofs: [1, 2, 3] # all translations fixed; rotation about the pin axis is prevented by the fixed rim (solids have no rotational DOFs)
+
+solver:
+  name: "CalculiX (ccx)"
+  executable: "C:/Users/Jonathan Vollrath/AppData/Local/Programs/calculix/ccx.exe" # full path or bare name found on PATH
+  timeout: 600 # seconds allowed per analysis run

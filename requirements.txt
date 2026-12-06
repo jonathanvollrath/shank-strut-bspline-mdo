@@ -6,3 +6,4 @@ pyvista
 meshio
 pyYAML
 gmsh
+ccx2paraview

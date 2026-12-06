@@ -16,6 +16,8 @@ class HoleLoad:
     position: np.ndarray
     node_groups: list[str]
     ref_node: int | None = None
+    hole_groups: tuple[HolePhysicalGroup, ...] = ()
+    surface_name: str = ""
 
 def normalize_vector(vector: tuple[float, float, float]) -> np.ndarray:
     vector = np.asarray(vector, dtype=float)
@@ -26,6 +28,44 @@ def normalize_vector(vector: tuple[float, float, float]) -> np.ndarray:
         raise ValueError("Direction vector cannot be zero.")
 
     return vector / magnitude
+
+def resolve_hole_group(
+    holes: dict[str, HolePhysicalGroup],
+    group_ref: str,
+) -> HolePhysicalGroup:
+    """Resolve a load node group reference to a hole physical group.
+
+    Accepts either the hole id (e.g. 'bowden_1') or the physical group
+    name that gmsh exports as an NSET (e.g. 'hole_bowden_1').
+    """
+
+    if group_ref in holes:
+        return holes[group_ref]
+
+    holes_by_name = {
+        group.name: group
+        for group in holes.values()
+    }
+
+    if group_ref in holes_by_name:
+        return holes_by_name[group_ref]
+
+    raise ValueError(
+        f"Node group '{group_ref}' does not match any hole id or hole "
+        f"physical group name. Available hole ids: {sorted(holes.keys())}."
+    )
+
+def make_loading_surface_name(load_name: str) -> str:
+    """Build the CalculiX element surface name for a load's coupling surface."""
+
+    sanitized = re.sub(r"[^A-Za-z0-9_]+", "_", load_name.strip()).strip("_").upper()
+    return f"{sanitized}_LOADING_SURFACE"
+
+def make_coupling_constraint_name(load_name: str) -> str:
+    """Build the CalculiX constraint name for a load's coupling."""
+
+    sanitized = re.sub(r"[^A-Za-z0-9_]+", "_", load_name.strip()).strip("_").upper()
+    return f"{sanitized}_COUPLING"
 
 def configure_hole_loads(holes: dict[str, HolePhysicalGroup], config=load_config()) -> list[HoleLoad]:
 
@@ -38,20 +78,15 @@ def configure_hole_loads(holes: dict[str, HolePhysicalGroup], config=load_config
     for load_id, load_data in loads_config.items():
 
         node_groups = load_data["node_groups"]
-        missing_groups = [
-            group
+        hole_groups = tuple(
+            resolve_hole_group(holes, group)
             for group in node_groups
-            if group not in holes.keys()
-        ]
+        )
+        surface_name = make_loading_surface_name(load_id)
 
-        if missing_groups:
-            raise ValueError(f"Node groups {missing_groups} specified for load '{load_id}' do not exist in the model.")
-
-        hole_load_config = loads_config[load_id]
-        magnitude = hole_load_config["magnitude"]
-        direction = normalize_vector(hole_load_config["direction"])
-        position = hole_load_config["position"]
-        node_groups = hole_load_config["node_groups"]
+        magnitude = load_data["magnitude"]
+        direction = normalize_vector(load_data["direction"])
+        position = load_data["position"]
 
         hole_load = HoleLoad(
             load_name=load_id,
@@ -60,6 +95,8 @@ def configure_hole_loads(holes: dict[str, HolePhysicalGroup], config=load_config
             position=position,
             node_groups=node_groups,
             ref_node=ref_node,
+            hole_groups=hole_groups,
+            surface_name=surface_name,
         )
         hole_loads.append(hole_load)
         ref_node += 1
@@ -135,6 +172,10 @@ def get_calculix_surface_faces(
         for element_tag, nodes in zip(element_tags, connectivity):
 
             n1, n2, n3 = map(int, nodes)
+            # Wedge side faces of the extruded C3D6 elements (each wedge
+            # keeps its triangle's element number): S3 = face 1-2-5-4 over
+            # triangle edge (n1, n2), S4 = 2-3-6-5 over (n2, n3),
+            # S5 = 3-1-4-6 over (n3, n1).
             element_edges = (
                 ("S3", frozenset((n1, n2))),
                 ("S4", frozenset((n2, n3))),
@@ -173,6 +214,87 @@ def write_load_group(
 
     mesh_text += face_lines.rstrip() + "\n"
     mesh_inp_path.write_text(mesh_text.rstrip() + "\n", encoding="utf-8")
+
+def write_couplings(
+    hole_loads: list[HoleLoad],
+    inp_path: str | Path = ANALYSIS_DEF_INP_FILE,
+) -> None:
+    """Write distributing couplings into the analysis deck.
+
+    Each load's ref node is tied to its coupling surface with a
+    *DISTRIBUTING coupling so the point load is carried into the
+    structure. Couplings are model data and must be defined before
+    the first *STEP.
+    """
+
+    inp_path = Path(inp_path)
+    text = inp_path.read_text()
+
+    coupling_cards = ""
+    for load in hole_loads:
+        constraint_name = make_coupling_constraint_name(load.load_name)
+        coupling_cards += (
+            f"** {load.load_name}\n"
+            f"*COUPLING, CONSTRAINT NAME={constraint_name}, "
+            f"REF NODE={load.ref_node}, SURFACE={load.surface_name}\n"
+            "*DISTRIBUTING\n"
+            "1, 3\n"
+            "\n"
+        )
+
+    generated_block = f"""\
+** --------------------------------------------------
+** BEGIN GENERATED COUPLINGS
+** --------------------------------------------------
+** DISTRIBUTING COUPLINGS (ref node -> loading surface)
+{coupling_cards.rstrip()}
+
+** --------------------------------------------------
+** END GENERATED COUPLINGS
+** --------------------------------------------------
+    """
+
+    block_pattern = re.compile(
+        r"\*\* --------------------------------------------------\s*"
+        r"\*\* BEGIN GENERATED COUPLINGS.*?"
+        r"\*\* END GENERATED COUPLINGS\s*"
+        r"\*\* --------------------------------------------------\s*",
+        flags=re.DOTALL,
+    )
+
+    if block_pattern.search(text):
+        text = block_pattern.sub(
+            generated_block.rstrip() + "\n\n",
+            text,
+            count=1
+        )
+    else:
+        # Couplings are model data: insert before the first *STEP when
+        # a step already exists, otherwise append for the step writer
+        # to follow.
+        step_match = re.search(
+            r"(?im)^\s*\*STEP\b",
+            text,
+        )
+
+        if step_match:
+            insert_index = step_match.start()
+
+            text = (
+                text[:insert_index].rstrip()
+                + "\n\n"
+                + generated_block.rstrip()
+                + "\n\n"
+                + text[insert_index:].lstrip()
+            )
+        else:
+            text = (
+                text.rstrip()
+                + "\n\n"
+                + generated_block.rstrip()
+            )
+
+    inp_path.write_text(text.rstrip() + "\n", encoding="utf-8")
 
 def write_loads(
     hole_loads: list[HoleLoad],
@@ -232,17 +354,20 @@ def write_loads(
             count=1
         )
     else:
-        step_match = re.search(
-            r"(?im)^\s*\*STEP\b",
+        # CalculiX treats *CLOAD as history data: it must appear inside
+        # the *STEP ... *END STEP block. Insert directly after *STATIC
+        # when a step exists (the step writer normally leaves a loads
+        # placeholder inside the step for this block to replace).
+        static_match = re.search(
+            r"(?im)^\s*\*STATIC\b[^\n]*\n",
             analysis_text,
         )
 
-        if step_match:
-            insert_index = step_match.start()
+        if static_match:
+            insert_index = static_match.end()
 
             analysis_text = (
-                analysis_text[:insert_index].rstrip()
-                + "\n\n"
+                analysis_text[:insert_index]
                 + analysis_block
                 + "\n"
                 + analysis_text[insert_index:].lstrip()

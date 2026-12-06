@@ -1,8 +1,8 @@
 import gmsh
 import numpy as np
 
-from src.fea.loads import configure_hole_loads, get_calculix_surface_faces, write_loads, get_physical_group_edges, write_load_group
-from src.settings import CONTROL_POINTS_CSV, MESH_MSH_FILE, MESH_INP_FILE
+from src.fea.loads import configure_hole_loads, get_calculix_surface_faces, write_couplings, write_loads, get_physical_group_edges, write_load_group
+from src.settings import CONTROL_POINTS_CSV, MESH_MSH_FILE, MESH_INP_FILE, load_config
 from src.geometry.bspline_surface import import_control_points_from_csv
 from src.geometry.bspline_surface import import_knot_vectors_from_config, import_degrees_from_config, import_samples_from_config, BSplineSurface
 from src.geometry.holes import load_holes_from_csv, HoleDefinition, ProjectedHole, project_holes
@@ -11,7 +11,11 @@ from src.mesh.mesh_config import configure_gmsh_mesh, load_mesh_config
 from src.mesh.surface_mesh import knot_to_unique_multiplicities, add_bspline_surface_to_gmsh
 from src.mesh.hole_mesh import projected_holes_to_loops, add_hole_wires_to_surface
 from src.fea.physical_grouping import PhysicalGroup, GmshPhysicalGroups, GmshHoleRegion, add_fea_physical_groups, print_physical_groups, color_fea_physical_groups, show_only_physical_group
-from src.fea.analysis_setup import assign_material, convert_surface_elements_to_shells, create_analysis_deck
+from src.fea.analysis_setup import assign_material, create_analysis_deck, write_step
+from src.fea.constraints import configure_constraints, write_constraints
+from src.fea.solver import SolverNotFoundError, run_analysis
+from src.fea.results import extract_results, visualize_deformation
+from src.mesh.solid_mesh import build_solid_wedge_mesh, write_solid_mesh_inp
 
 
 def main():
@@ -94,16 +98,36 @@ def main():
 
         gmsh.model.mesh.generate(2)
 
-        gmsh.option.setNumber("Mesh.SaveGroupsOfElements", -100)
-        gmsh.option.setNumber("Mesh.SaveGroupsOfNodes", -10)
+        # Extrude the 2D surface mesh into C3D6 wedges and write the
+        # mesh file (replaces the gmsh .inp export and the shell
+        # element conversion).
+        thickness = float(load_config()["geometry"]["thickness"])
+        solid_mesh = build_solid_wedge_mesh(
+            surface_tag=physical_groups.structure.entity_tags[0],
+            thickness=thickness,
+        )
+
+        group_node_sets = {
+            group.name: solid_mesh.map_group_nodes(group.entity_tags)
+            for group in (
+                *physical_groups.holes_by_id.values(),
+                physical_groups.all_holes,
+                physical_groups.symmetry,
+            )
+        }
+
+        write_solid_mesh_inp(
+            MESH_INP_FILE,
+            solid_mesh,
+            node_sets=group_node_sets,
+            elset_name=physical_groups.structure.name,
+        )
 
         # gmsh.write(str(MESH_MSH_FILE))
-        gmsh.write(str(MESH_INP_FILE))
 
         # show_only_physical_group(physical_groups.symmetry)
         # color_fea_physical_groups(physical_groups)
 
-        convert_surface_elements_to_shells()
         create_analysis_deck()
         assign_material(elset_name=physical_groups.structure.name)
 
@@ -112,14 +136,50 @@ def main():
         for load in hole_loads:
             print(f"Load Name: {load.load_name}, Magnitude: {load.magnitude}, Direction: {load.direction}, Position: {load.position}, Node Groups: {load.node_groups}\n")
 
-        edges: set[frozenset[int]] = get_physical_group_edges(physical_groups.holes_by_id["bowden_1"])
-        print(edges)
-        faces: list[tuple[int, str]] = get_calculix_surface_faces(boundary_edges=edges, surface_tag=physical_groups.structure.entity_tags[0])
-        print(faces)
+        boundary_constraints = configure_constraints(physical_groups=physical_groups)
+        print("Boundary constraints configured:")
+        for constraint in boundary_constraints:
+            print(f"Constraint Name: {constraint.name}, Node Group: {constraint.node_group}, DOFs: {constraint.dofs}\n")
 
-        write_load_group(faces, surface_name="BOWDEN_LOADING_SURFACE")
+        # Build one coupling surface (element faces along the hole
+        # boundaries) per load from all of its node groups.
+        for load in hole_loads:
+            edges: set[frozenset[int]] = set()
+            for hole_group in load.hole_groups:
+                edges |= get_physical_group_edges(hole_group)
 
+            faces: list[tuple[int, str]] = get_calculix_surface_faces(
+                boundary_edges=edges,
+                surface_tag=physical_groups.structure.entity_tags[0],
+            )
+            print(f"Load '{load.load_name}': {len(faces)} coupling surface faces on surface '{load.surface_name}'")
+
+            write_load_group(faces, surface_name=load.surface_name)
+
+        # Model data: distributing couplings tie each load's ref node to
+        # its coupling surface. Must be written before the step.
+        write_couplings(hole_loads)
+
+        # History data: solution step, then constraints and loads inside it.
+        write_step()
+        write_constraints(boundary_constraints)
         write_loads(hole_loads)
+
+        # Solve the deck and extract results (single FEA iteration).
+        try:
+            solver_run = run_analysis()
+        except SolverNotFoundError as exc:
+            print(f"WARNING: {exc}")
+        else:
+            results = extract_results(solver_run.frd_file)
+
+            print("Analysis results:")
+            print(f"  Nodes: {results.num_nodes}, elements: {results.num_cells}")
+            print(f"  Max deflection: {results.max_deflection:.6g} mm at results node index {results.max_deflection_node}")
+            if results.max_von_mises is not None:
+                print(f"  Max von Mises stress: {results.max_von_mises:.6g} MPa at results node index {results.max_von_mises_node}")
+
+            visualize_deformation(results.vtu_file)
 
         gmsh.fltk.run()
 
