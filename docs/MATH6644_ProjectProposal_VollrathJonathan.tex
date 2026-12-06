@@ -1,0 +1,45 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+
+    \begin{center}
+        \Large
+        \textbf{MATH6644 Final Project Proposal} \\
+        \vspace{5pt}
+        \normalsize
+        Jonathan Vollrath
+    \end{center}
+
+    \vspace{5pt}
+    \textbf{Question:}
+
+    How can iterative numerical linear algebra methods be used to efficiently solve the linear systems that arise from gradient-based, parametric structural optimization of B-spline surfaces?
+
+    \vspace{5pt}
+    \textbf{Approach:}
+
+    As part of my research with EPIC Lab, I have designed a shank strut for use in an ankle exoskeleton used for stroke patients and recovery rehabilitation. The shank strut is designed using a B-spline parameterization approach, where a set of points in 3D space fully define the shape of the strut. Traditionally, a part like this would undergo several manual design iterations, with the goal to optimize the design for weight, stiffness, and other factors. However, this process ultimately only explores a minute fraction of the geometric changes that could be made to the design. Instead, I am proposing a gradient-based optimization approach, where changes to the control points of the B-spline surface are made using an optimization algorithm. The objective is to derive a linearized optimization system of the form:
+
+    \begin{equation}
+        \mathbf{A}_k \Delta \mathbf{p}_k = \mathbf{b}_k
+    \end{equation}
+
+    where $\mathbf{\Delta p}_k$ represents the change to the control points of the B-spline surface. The formulation and properties of $\mathbf{A}_k$ and $\mathbf{b}_k$ will then inform the choice of iterative method.
+
+    The project will focus on two primary goals; leveraging properties of the B-spline surface and its analysis to derive a linear system that can be solved to give an efficient update to the control points, and then implementing an iterative method to solve the linear system.
+
+    \href{https://public.websites.umich.edu/~mdolaboratory/pdf/Hwang2012a.pdf}{\textit{A Dynamic Parametrization Scheme for Shape Optimization Using Quasi-Newton Methods}} by John Hwang and Joaquim Martins and \href{https://link.springer.com/article/10.1007/s00366-025-02116-0}{\textit{Open-source shape optimization for isogeometric shells using FEniCS and OpenMDAO}} by John Hwang, Han Zhao, and Jiun-Shyan Chen explore related topics and will be used as references for the derivation of the linear system and optimization approach.
+
+    \vspace{5pt}
+    \textbf{Evaluation:}
+
+    The primary evaluation metric of the project will be its ability to produce a design that improves upon the original design in terms of stiffness, while remaining within the bounds of the design constraints. Outer iteration count and wall-clock time will both be used as secondary evaluation metrics. A simpler B-spline surface with a known optimal solution will be used to evaluate the iterative method's ability to converge to a known solution before the shank strut design is optimized.
+
+    \vspace{5pt}
+    \textbf{Team:} Jonathan Vollrath
+
+\end{document}

@@ -155,6 +155,25 @@ def get_calculix_surface_faces(
 
     return faces
 
+def write_load_group(
+        faces: list[tuple[int, str]],
+        surface_name: str, # NOTE: This isn't the surface name of the shank strut, for some reason, Calculix just uses the term surface to refer to the grouping
+        mesh_inp_path: str | Path = MESH_INP_FILE,
+) -> None:
+
+    mesh_text = Path(mesh_inp_path).read_text()
+    mesh_text = (
+        mesh_text.rstrip() + "\n" +
+        f"*SURFACE, NAME={surface_name}, TYPE=ELEMENT\n"
+    )
+
+    face_lines:str = ""
+    for element_tag, edge_type in faces:
+        face_lines += f"{element_tag}, {edge_type}\n"
+
+    mesh_text += face_lines.rstrip() + "\n"
+    mesh_inp_path.write_text(mesh_text.rstrip() + "\n", encoding="utf-8")
+
 def write_loads(
     hole_loads: list[HoleLoad],
     analysis_def_inp_path: str | Path = ANALYSIS_DEF_INP_FILE,
