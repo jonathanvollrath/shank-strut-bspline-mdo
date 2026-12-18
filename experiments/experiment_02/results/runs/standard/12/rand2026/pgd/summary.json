@@ -1,0 +1,75 @@
+{
+  "method": "pgd",
+  "method_title": "PGD (plain, s = 1)",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2026",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.519416012759416,
+  "J_final": 2.0764050679472095,
+  "J_final_cases": [
+    1.7325145495305736,
+    2.4202955863638453
+  ],
+  "F_initial": 1.0591629696221074,
+  "F_final": 0.8729210843970973,
+  "reduction": 0.17583874301370106,
+  "final_r": [
+    1.2457790434312437,
+    1.2034443474748002,
+    1.1934301166144965,
+    1.1333075500457992,
+    1.0800971040758431,
+    1.0422137455165095,
+    0.9689233533470774,
+    0.9792530514580209,
+    0.8432251712279303,
+    1.0526283946129638,
+    0.5105384126260312,
+    0.4
+  ],
+  "final_projected_residual": 6.710505625839858e-06,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 127,
+  "attempted_trials": 213,
+  "objective_evaluations": 161,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 118,
+      "seconds": 61.59415069999886,
+      "residual": 9.895735913145742e-06
+    },
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 161,
+    "cache_hits": 308,
+    "stiffness_assemblies": 161,
+    "stiffness_factorizations": 161,
+    "state_solve_calls": 161,
+    "state_solve_columns": 322,
+    "linesearch_solve_calls": 160,
+    "linesearch_solve_columns": 320,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 1536
+  },
+  "phase_times": {
+    "mesh_morph": 0.017404699974576943,
+    "stiffness_assembly": 6.851885699990817,
+    "factorization": 19.34332779997203,
+    "state_solves": 0.9442544000085036,
+    "gradient_q": 42.11159950002184
+  },
+  "total_seconds": 72.11941500000103,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

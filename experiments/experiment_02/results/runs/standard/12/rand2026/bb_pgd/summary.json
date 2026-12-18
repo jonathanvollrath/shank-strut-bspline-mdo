@@ -1,0 +1,79 @@
+{
+  "method": "bb_pgd",
+  "method_title": "BB-PGD (spectral)",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2026",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.519416012759416,
+  "J_final": 2.076405065021543,
+  "J_final_cases": [
+    1.7325141666179662,
+    2.4202959634251204
+  ],
+  "F_initial": 1.0591629696221074,
+  "F_final": 0.8729210831671466,
+  "reduction": 0.17583874417494894,
+  "final_r": [
+    1.2458371127698706,
+    1.2033375161965003,
+    1.1935447915661517,
+    1.13322880055408,
+    1.0801514204044986,
+    1.0421763492203742,
+    0.9689474347544476,
+    0.9792376139332934,
+    0.8432348729053013,
+    1.0526215790709668,
+    0.510541387918899,
+    0.4
+  ],
+  "final_projected_residual": 6.214315775299184e-07,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 44,
+  "attempted_trials": 196,
+  "objective_evaluations": 104,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 32,
+      "seconds": 19.351205899998604,
+      "residual": 6.594550831851009e-06
+    },
+    "residual_1e-06": {
+      "iteration": 39,
+      "seconds": 23.457634099999268,
+      "residual": 6.027858503454553e-07
+    }
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 104,
+    "cache_hits": 182,
+    "stiffness_assemblies": 104,
+    "stiffness_factorizations": 104,
+    "state_solve_calls": 104,
+    "state_solve_columns": 208,
+    "linesearch_solve_calls": 103,
+    "linesearch_solve_columns": 206,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 516
+  },
+  "phase_times": {
+    "mesh_morph": 0.009530699979222845,
+    "stiffness_assembly": 4.408919299989066,
+    "factorization": 12.675643200014747,
+    "state_solves": 0.6083217000268633,
+    "gradient_q": 14.337895900000149
+  },
+  "total_seconds": 33.6519578999978,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

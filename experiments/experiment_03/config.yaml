@@ -1,0 +1,115 @@
+# Experiment 03 configuration (docs/experiment_03_multiload_
+# bspline_plate.md)
+#
+# All numerical parameters of the experiment; the physical benchmark
+# itself is defined by the doc working specification (verified against
+# the physics/mesh/loads sections below in the setup stage).
+
+experiment:
+  name: experiment_03_multiload_bspline_plate
+  seed: 2026
+
+# Doc section 2 (geometry, material, design variables).
+physics:
+  length_mm: 300.0
+  width_mm: 180.0
+  initial_thickness_mm: 12.0
+  youngs_modulus_mpa: 70000.0
+  poissons_ratio: 0.3
+  coefficient_bounds: [0.4166666667, 2.0]   # thickness 5..24 mm
+  reference_volume_mm3: 648000.0
+  degree_x: 3
+  degree_y: 3
+
+# Doc section 3 (loads and boundary conditions): rectangular
+# top-surface patch loads [x0, x1, y0, y1], total force in z, weight.
+loads:
+  - {name: case1, patch: [250, 280, 20, 50], force_z: -20.0, weight: 0.5}
+  - {name: case2, patch: [250, 280, 130, 160], force_z: -20.0, weight: 0.3}
+  - {name: case3, patch: [140, 180, 95, 145], force_z: -20.0, weight: 0.2}
+
+# Doc section 4 mesh sequence: level -> [nx, ny, z layers]. 5 mm and
+# 2.5 mm in-plane spacings align all patch boundaries exactly.
+mesh:
+  debug: [60, 36, 2]
+  standard: [60, 36, 4]
+  fine: [120, 72, 4]
+  thickness_check: [120, 72, 8]
+
+# Doc section 8A progression in design dimension. The executed runs
+# use the wall-time limit and (compute-feasible) per-m step budgets
+# below, uniform across methods at a given m; the doc's 2000-step
+# default is in options.max_accepted_steps.
+production:
+  runs:
+    - {m: 6, mesh: standard}
+    - {m: 8, mesh: standard}
+    - {m: 12, mesh: standard}
+    - {m: 16, mesh: standard}
+  methods: [pgd, bb_pgd, newton_cholesky, newton_cg_explicit,
+            newton_cg_matrix_free]
+  budgets: {6: 200, 8: 150, 12: 100, 16: 75}
+  wall_seconds: 3600
+  ccx_checkpoints: [final]
+
+# Doc section 8A multiple starts at n = 64 and 256.
+multistart:
+  m: 8
+  mesh: standard
+  starts: [rand2026, smooth]
+  budget: 60
+  wall_seconds: 1800
+
+# Doc section 7 verification (n = 36 on the standard mesh).
+verification:
+  mesh: standard
+  m: 6
+  fd_eps: [1.0e-3, 1.0e-4, 1.0e-5, 1.0e-6, 1.0e-7]
+  tangent_directions: 10
+  hessian_check_vectors: 10
+  stiffness_fd_eps: 1.0e-5
+  qp_problems: 15
+
+# Doc section 4/7.6 mesh convergence.
+meshconv:
+  m: 6
+  levels: [standard, fine, thickness_check]
+
+# Doc section 8C linear-solve-only replay.
+replay:
+  ms: [6, 8, 12, 16]
+  repeats: 3
+
+# Doc section 8B controlled Newton sensitivity studies (one change at
+# a time) and the single-load control.
+sweeps:
+  m: 8
+  mesh: standard
+  budget: 40
+  beta_values: [1.0e-6, 1.0e-4, 1.0e-2]
+  cg_tolerances: [1.0e-3, 1.0e-5, 1.0e-8]
+  trace_probe_counts: [8, 16, 32, 64]
+
+# Optimization defaults (doc sections 6.4-6.5). The wall-time limit is
+# the doc's suggested common per-run budget (2 h); executed runs use
+# production.wall_seconds.
+options:
+  beta: 1.0e-4
+  lambda_floor: 1.0e-12
+  trace_policy: probe
+  probe_count: 16
+  probe_seed: 2026
+  armijo_c1: 1.0e-4
+  residual_tolerance: 1.0e-7
+  equality_tolerance: 1.0e-10
+  max_accepted_steps: 2000
+  max_objective_evaluations: 10000
+  max_wall_seconds: 7200.0
+  cg_rel_tol: 1.0e-8
+  cg_abs_tol: 1.0e-12
+  preconditioner: none
+
+scenario:
+  ccx_executable: null              # falls back to config/cantilever.yaml
+  ccx_timeout: 900
+  material: {name: ALUMINUM}

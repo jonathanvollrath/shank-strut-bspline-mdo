@@ -1,0 +1,139 @@
+method: newton_cg_matrix_free
+method_title: Newton-matrix-free CG
+mesh_level: standard
+mesh_nx_ny_nz:
+- 120
+- 12
+- 2
+n: 12
+seed_label: rand2026
+options:
+  beta: 0.0001
+  lambda_floor: 1.0e-12
+  trace_policy: probe
+  probe_count: 16
+  probe_seed: 2026
+  armijo_c1: 0.0001
+  residual_tolerance: 1.0e-07
+  equality_tolerance: 1.0e-10
+  max_accepted_steps: 150
+  max_objective_evaluations: 3000
+  cg_rel_tol: 1.0e-08
+  cg_abs_tol: 1.0e-12
+  preconditioner: none
+experiment_config:
+  experiment:
+    name: experiment_02_fixed_volume_tapered_beam
+    seed: 2026
+  physics:
+    length_mm: 300.0
+    initial_depth_mm: 20.0
+    width_mm: 2.0
+    youngs_modulus_mpa: 70000.0
+    poissons_ratio: 0.3
+    coefficient_bounds:
+    - 0.4
+    - 1.6
+    reference_volume_mm3: 12000.0
+    u_degree: 3
+    v_degree: 3
+    transverse_control_columns: 4
+  loads:
+    case1_total: -5.0
+    case2_loads:
+    - - 300.0
+      - -30.0
+    - - 270.0
+      - 30.0
+    weights:
+    - 0.5
+    - 0.5
+  mesh:
+    debug:
+    - 60
+    - 8
+    - 1
+    standard:
+    - 120
+    - 12
+    - 2
+    fine:
+    - 240
+    - 24
+    - 2
+  production:
+    runs:
+    - n: 12
+      mesh: standard
+    - n: 24
+      mesh: standard
+    - n: 48
+      mesh: fine
+    methods:
+    - pgd
+    - bb_pgd
+    - newton_cholesky
+    - newton_cg_explicit
+    - newton_cg_matrix_free
+    budgets:
+      12: 2000
+      24: 800
+      48: 150
+    timing_repeats: 3
+    timing_iterations: 10
+    ccx_checkpoints:
+    - final
+  verification:
+    mesh: standard
+    n: 12
+    fd_eps:
+    - 0.001
+    - 0.0001
+    - 1.0e-05
+    - 1.0e-06
+    - 1.0e-07
+    tangent_directions: 5
+    hessian_check_vectors: 10
+    stiffness_fd_eps: 1.0e-05
+    qp_problems: 25
+  robustness:
+    n: 12
+    mesh: standard
+    seeds:
+    - 2026
+    - 2027
+    - 2028
+    perturbation: 0.15
+    tipheavy_scale: 0.3
+    budget: 150
+  sweeps:
+    n: 12
+    mesh: standard
+    budget: 150
+    beta_values:
+    - 1.0e-06
+    - 0.0001
+    - 0.01
+    cg_tolerances:
+    - 0.001
+    - 1.0e-05
+    - 1.0e-08
+  options:
+    beta: 0.0001
+    lambda_floor: 1.0e-12
+    trace_policy: probe
+    probe_count: 16
+    probe_seed: 2026
+    armijo_c1: 0.0001
+    residual_tolerance: 1.0e-07
+    equality_tolerance: 1.0e-10
+    max_accepted_steps: 2000
+    max_objective_evaluations: 10000
+    cg_rel_tol: 1.0e-08
+    cg_abs_tol: 1.0e-12
+    preconditioner: none
+  scenario:
+    ccx_executable: null
+    ccx_timeout: 600
+    material:
+      name: ALUMINUM

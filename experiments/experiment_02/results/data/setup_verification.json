@@ -1,0 +1,279 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "calculix": "This is Version 2.24",
+    "calculix_executable": "C:/Users/Jonathan Vollrath/AppData/Local/Programs/calculix/ccx.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16
+  },
+  "configuration_checks": [
+    {
+      "item": "length L [mm]",
+      "doc_spec": 300.0,
+      "repo": 300.0,
+      "match": true
+    },
+    {
+      "item": "initial depth h0 [mm]",
+      "doc_spec": 20.0,
+      "repo": 20.0,
+      "match": true
+    },
+    {
+      "item": "width b [mm]",
+      "doc_spec": 2.0,
+      "repo": 2.0,
+      "match": true
+    },
+    {
+      "item": "E [MPa]",
+      "doc_spec": 70000.0,
+      "repo": 70000.0,
+      "match": true
+    },
+    {
+      "item": "nu",
+      "doc_spec": 0.3,
+      "repo": 0.3,
+      "match": true
+    },
+    {
+      "item": "coefficient bounds",
+      "doc_spec": [
+        0.4,
+        1.6
+      ],
+      "repo": [
+        0.4,
+        1.6
+      ],
+      "match": true
+    },
+    {
+      "item": "reference volume [mm^3]",
+      "doc_spec": 12000.0,
+      "repo": 12000.0,
+      "match": true
+    },
+    {
+      "item": "u degree",
+      "doc_spec": 3,
+      "repo": 3,
+      "match": true
+    },
+    {
+      "item": "v degree",
+      "doc_spec": 3,
+      "repo": 3,
+      "match": true
+    },
+    {
+      "item": "transverse columns",
+      "doc_spec": 4,
+      "repo": 4,
+      "match": true
+    },
+    {
+      "item": "case 1 force [N]",
+      "doc_spec": -5.0,
+      "repo": -5.0,
+      "match": true
+    },
+    {
+      "item": "case 2 forces [N]",
+      "doc_spec": [
+        [
+          300.0,
+          -30.0
+        ],
+        [
+          270.0,
+          30.0
+        ]
+      ],
+      "repo": [
+        [
+          300.0,
+          -30.0
+        ],
+        [
+          270.0,
+          30.0
+        ]
+      ],
+      "match": true
+    },
+    {
+      "item": "load weights",
+      "doc_spec": [
+        0.5,
+        0.5
+      ],
+      "repo": [
+        0.5,
+        0.5
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'debug' (nx, ny, z layers)",
+      "doc_spec": [
+        60,
+        8,
+        1
+      ],
+      "repo": [
+        60,
+        8,
+        1
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'standard' (nx, ny, z layers)",
+      "doc_spec": [
+        120,
+        12,
+        2
+      ],
+      "repo": [
+        120,
+        12,
+        2
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'fine' (nx, ny, z layers)",
+      "doc_spec": [
+        240,
+        24,
+        2
+      ],
+      "repo": [
+        240,
+        24,
+        2
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'thickness_check' (nx, ny, z layers)",
+      "doc_spec": [
+        240,
+        24,
+        4
+      ],
+      "repo": [
+        240,
+        24,
+        4
+      ],
+      "match": true
+    }
+  ],
+  "configuration_all_match": true,
+  "n_values": [
+    12,
+    24,
+    48
+  ],
+  "mesh_levels": [
+    "fine",
+    "standard"
+  ],
+  "inputs": {
+    "control_points": {
+      "12": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\control_points_n12.csv",
+      "24": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\control_points_n24.csv",
+      "48": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\control_points_n48.csv"
+    },
+    "design_maps": {
+      "12": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\design_map_n12.json",
+      "24": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\design_map_n24.json",
+      "48": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\design_map_n48.json"
+    },
+    "reference_meshes": {
+      "fine": {
+        "path": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\reference_mesh_fine.npz",
+        "nx": 240,
+        "ny": 24,
+        "n_z": 2,
+        "nodes": 18075,
+        "wedges": 23040,
+        "nominal_wedges": 23040,
+        "min_orientation": 0.0520833333333321,
+        "load_lines": {
+          "load_x300": {
+            "x": 300.0,
+            "rows": [
+              3132,
+              9157,
+              15182
+            ],
+            "weights": [
+              0.25,
+              0.5,
+              0.25
+            ]
+          },
+          "load_x270": {
+            "x": 270.0,
+            "rows": [
+              3108,
+              9133,
+              15158
+            ],
+            "weights": [
+              0.25,
+              0.5,
+              0.25
+            ]
+          }
+        }
+      },
+      "standard": {
+        "path": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_02\\gen\\reference_mesh_standard.npz",
+        "nx": 120,
+        "ny": 12,
+        "n_z": 2,
+        "nodes": 4719,
+        "wedges": 5760,
+        "nominal_wedges": 5760,
+        "min_orientation": 0.2083333333333308,
+        "load_lines": {
+          "load_x300": {
+            "x": 300.0,
+            "rows": [
+              846,
+              2419,
+              3992
+            ],
+            "weights": [
+              0.25,
+              0.5,
+              0.25
+            ]
+          },
+          "load_x270": {
+            "x": 270.0,
+            "rows": [
+              834,
+              2407,
+              3980
+            ],
+            "weights": [
+              0.25,
+              0.5,
+              0.25
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seconds": 0.25725490000331774
+}

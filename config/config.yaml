@@ -6,7 +6,7 @@ units:
   length: mm
   force: N
   stress: MPa
-  mass: kg # SI mass unit; not used by the static analysis
+  mass: kg # SI mass unit
 
 geometry:
   symmetry:

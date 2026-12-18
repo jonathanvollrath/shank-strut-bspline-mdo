@@ -1,0 +1,72 @@
+{
+  "method": "newton_cg_matrix_free",
+  "method_title": "Newton-matrix-free CG",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2027",
+  "status": "budget exhausted",
+  "converged": false,
+  "stopped_reason": "max accepted steps (150) reached",
+  "J0": 2.378685891613359,
+  "J_initial": 2.50082030220434,
+  "J_final": 2.1566890715496085,
+  "J_final_cases": [
+    1.8438165787707201,
+    2.469561564328497
+  ],
+  "F_initial": 1.051345329377702,
+  "F_final": 0.9066724947390259,
+  "reduction": 0.13760734042002054,
+  "final_r": [
+    1.221551017846447,
+    1.1787839850711035,
+    1.1725269060211772,
+    1.106799481656697,
+    1.063134038909078,
+    1.0057474883790891,
+    0.9635759819580864,
+    0.9184925274807622,
+    0.90031416615894,
+    0.8883405806152114,
+    0.7973798774563047,
+    0.8112640590189574
+  ],
+  "final_projected_residual": 0.06780815284858177,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 150,
+  "attempted_trials": 150,
+  "objective_evaluations": 151,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 151,
+    "cache_hits": 5602,
+    "stiffness_assemblies": 151,
+    "stiffness_factorizations": 151,
+    "state_solve_calls": 151,
+    "state_solve_columns": 302,
+    "linesearch_solve_calls": 150,
+    "linesearch_solve_columns": 300,
+    "hessian_solve_calls": 5151,
+    "hessian_solve_columns": 10302,
+    "derivative_passes": 1812
+  },
+  "phase_times": {
+    "mesh_morph": 0.012269400009245146,
+    "stiffness_assembly": 6.451654999997118,
+    "factorization": 18.30865479998465,
+    "state_solves": 0.8621146000259614,
+    "gradient_q": 49.66603500000201,
+    "hessian_solves": 27.21181890007938
+  },
+  "total_seconds": 110.22081809999872,
+  "peak_rss_mb": null,
+  "lambda_first": 0.00461691627667111,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

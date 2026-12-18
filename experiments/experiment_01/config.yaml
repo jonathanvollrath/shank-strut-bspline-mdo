@@ -1,0 +1,71 @@
+# Experiment 01 configuration (docs/experiment_01_cantilever_verification.md)
+#
+# All numerical parameters of the experiment; the physical benchmark
+# itself is defined by config/cantilever.yaml (verified against the doc
+# working specification in the setup stage).
+
+experiment:
+  name: experiment_01_cantilever_verification
+  seed: 42
+
+setup:
+  # Random interior designs are drawn uniformly from this range (mm),
+  # inside the [-2, 2] bounds, with the seed above.
+  random_interior_bounds: [-1.5, 1.5]
+  # Case B checkpoint designs (documented feasible nonzero vectors).
+  case_B_checkpoints:
+    alternating: [0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5]
+    graded: [0.8, 0.6, 0.4, 0.2, -0.2, -0.4, -0.6, -0.8]
+  # Case A CalculiX checkpoint designs (ccx consistency verification).
+  case_A_ccx_checkpoints: [-1.0, 1.0, 2.0]
+  # Step of the design-velocity finite-difference check.
+  velocity_fd_step: 1.0e-4
+
+part_a:
+  # Central finite-difference steps h (mm), doc section 5.
+  fd_steps: [1.0e-1, 1.0e-2, 1.0e-3, 1.0e-4, 1.0e-5, 1.0e-6]
+
+part_b:
+  # Perturbation sizes for the FD reference Hessian (justified subset
+  # of the Part A sweep: the three largest reuse the Part A perturbed
+  # designs; 1e-4 probes the round-off floor).
+  fd_steps: [1.0e-1, 1.0e-2, 1.0e-3, 1.0e-4]
+
+part_c:
+  # Regularization multipliers beta, lambda = beta * tr(H~)/n.
+  beta_values: [1.0e-8, 1.0e-6, 1.0e-4, 1.0e-2, 1.0]
+  baseline_beta: 1.0e-4
+
+part_d:
+  # CG tolerances tau.
+  cg_tolerances: [1.0e-4, 1.0e-6, 1.0e-8, 1.0e-10]
+  baseline_tolerance: 1.0e-8
+
+part_e:
+  # Matrix-free operator equivalence check (doc section 16).
+  matvec_check_vectors: 12
+  # Fair timing benchmark (doc section 16): warmup runs then repeats;
+  # the median is reported with variability.
+  timing_warmup: 2
+  timing_repeats: 7
+
+part_f:
+  max_iterations: 100
+  # Projected backtracking acceptance (doc section 18).
+  armijo_c1: 1.0e-4
+  max_backtrack_trials: 30
+  # Convergence (doc section 21): projected-gradient mapping with the
+  # fixed gamma below [mm/N], relative and absolute tolerances [N].
+  pg_relative_tolerance: 1.0e-6
+  pg_absolute_tolerance: 1.0e-6
+  projected_gradient_gamma: 1.0
+  # Regularized approximate Newton settings (doc section 20).
+  newton_beta: 1.0e-4
+  newton_cg_tolerance: 1.0e-8
+  newton_initial_step: 1.0
+  # Projected gradient descent: initial step alpha_0 = J0/||g0||^2
+  # [mm/N], retained between iterations (doubled after a step accepted
+  # on the first trial, capped at 10 x alpha_0); backtracking halves it.
+  pgd_initial_step_rule: "J0/||g0||^2"
+  # Scalar sweep of Case A (doc section 2.1): 21 evenly spaced points.
+  scalar_sweep_points: 21

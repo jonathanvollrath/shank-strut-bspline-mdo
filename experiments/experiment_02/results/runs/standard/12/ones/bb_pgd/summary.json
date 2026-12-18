@@ -1,0 +1,75 @@
+{
+  "method": "bb_pgd",
+  "method_title": "BB-PGD (spectral)",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.378685891613359,
+  "J_final": 2.076405065020155,
+  "J_final_cases": [
+    1.7325159303642057,
+    2.4202941996761043
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8729210831665629,
+  "reduction": 0.12707891683343708,
+  "final_r": [
+    1.2458494167957033,
+    1.2033150831137773,
+    1.193569001160268,
+    1.1332100008329402,
+    1.0801634967018745,
+    1.0421658147924997,
+    0.9689544832398242,
+    0.9792329130082827,
+    0.8432413826460733,
+    1.0526165136420338,
+    0.5105457538419302,
+    0.4
+  ],
+  "final_projected_residual": 1.6549878780747207e-06,
+  "final_equality_error": 0.0,
+  "accepted_steps": 33,
+  "attempted_trials": 209,
+  "objective_evaluations": 96,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 23,
+      "seconds": 13.584732000001168,
+      "residual": 5.378523712407102e-06
+    },
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 96,
+    "cache_hits": 181,
+    "stiffness_assemblies": 96,
+    "stiffness_factorizations": 96,
+    "state_solve_calls": 96,
+    "state_solve_columns": 192,
+    "linesearch_solve_calls": 96,
+    "linesearch_solve_columns": 192,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 396
+  },
+  "phase_times": {
+    "gradient_q": 10.996528499998021,
+    "mesh_morph": 0.008734099998036982,
+    "stiffness_assembly": 4.011114900007669,
+    "factorization": 11.43089179999879,
+    "state_solves": 0.5255901999971684
+  },
+  "total_seconds": 28.411547300000166,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

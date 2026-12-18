@@ -1,0 +1,76 @@
+{
+  "method": "newton_cholesky",
+  "method_title": "Newton-Cholesky",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.378685891613359,
+  "J_final": 2.07640509707083,
+  "J_final_cases": [
+    1.7325340910805367,
+    2.420276129672129
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8729210966406727,
+  "reduction": 0.12707890335932726,
+  "final_r": [
+    1.2458382794298886,
+    1.2033209869728312,
+    1.1935553562322272,
+    1.1332110577470018,
+    1.0801630802447737,
+    1.0421483082707543,
+    0.9689839587402744,
+    0.9791530291015605,
+    0.8433861904214704,
+    1.052246567136433,
+    0.5109657392075678,
+    0.4
+  ],
+  "final_projected_residual": 7.75513567109476e-05,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 1804,
+  "attempted_trials": 2059,
+  "objective_evaluations": 1928,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 2,
+  "fallback_events": [
+    "iteration 1803: line search failed on the QP direction; PGD fallback",
+    "iteration 1804: line search failed on the QP direction; PGD fallback"
+  ],
+  "counters": {
+    "evaluations": 1928,
+    "cache_hits": 7351,
+    "stiffness_assemblies": 1932,
+    "stiffness_factorizations": 1932,
+    "state_solve_calls": 1928,
+    "state_solve_columns": 3856,
+    "linesearch_solve_calls": 1928,
+    "linesearch_solve_columns": 3856,
+    "hessian_solve_calls": 1805,
+    "hessian_solve_columns": 43320,
+    "derivative_passes": 21636
+  },
+  "phase_times": {
+    "gradient_q": 588.682087199988,
+    "hessian_solves": 65.95792859998801,
+    "hessian_assembly": 72.41691190000529,
+    "mesh_morph": 0.39480949995777337,
+    "stiffness_assembly": 82.27445820004141,
+    "factorization": 226.44246599997678,
+    "state_solves": 10.850457299991831
+  },
+  "total_seconds": 1017.310457399999,
+  "peak_rss_mb": null,
+  "lambda_first": 0.004198279626195341,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

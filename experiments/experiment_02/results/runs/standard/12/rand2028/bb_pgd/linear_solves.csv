@@ -1,0 +1,1 @@
+outer_iteration,ws_iteration,free_variables,reduced_dimension,kernel,cg_iterations,cg_residual,condition_estimate,lambda,trace_policy,trace_value,trace_matvecs,qp_status,qp_releases,qp_blocking_steps,qp_seconds,qp_kkt_violation,qp_equality_residual

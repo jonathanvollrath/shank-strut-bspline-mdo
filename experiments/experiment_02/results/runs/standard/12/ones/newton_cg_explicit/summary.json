@@ -1,0 +1,82 @@
+{
+  "method": "newton_cg_explicit",
+  "method_title": "Newton-explicit CG",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.378685891613359,
+  "J_final": 2.0764050928267865,
+  "J_final_cases": [
+    1.7325327213510955,
+    2.4202774868831836
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8729210948564762,
+  "reduction": 0.12707890514352382,
+  "final_r": [
+    1.2458385518524833,
+    1.2033214487215331,
+    1.1935553661488667,
+    1.1332117590195214,
+    1.080162673940412,
+    1.0421499290793876,
+    0.9689817083357927,
+    0.9791585464646979,
+    0.8433761391865524,
+    1.0522716525744853,
+    0.5109372352144633,
+    0.4
+  ],
+  "final_projected_residual": 7.232389201605738e-05,
+  "final_equality_error": 3.3306690738754696e-16,
+  "accepted_steps": 1817,
+  "attempted_trials": 2197,
+  "objective_evaluations": 2048,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 8,
+  "fallback_events": [
+    "iteration 1810: line search failed on the QP direction; PGD fallback",
+    "iteration 1811: line search failed on the QP direction; PGD fallback",
+    "iteration 1812: line search failed on the QP direction; PGD fallback",
+    "iteration 1813: line search failed on the QP direction; PGD fallback",
+    "iteration 1814: line search failed on the QP direction; PGD fallback",
+    "iteration 1815: line search failed on the QP direction; PGD fallback",
+    "iteration 1816: line search failed on the QP direction; PGD fallback",
+    "iteration 1817: line search failed on the QP direction; PGD fallback"
+  ],
+  "counters": {
+    "evaluations": 2048,
+    "cache_hits": 7421,
+    "stiffness_assemblies": 2057,
+    "stiffness_factorizations": 2057,
+    "state_solve_calls": 2048,
+    "state_solve_columns": 4096,
+    "linesearch_solve_calls": 2048,
+    "linesearch_solve_columns": 4096,
+    "hessian_solve_calls": 1818,
+    "hessian_solve_columns": 43632,
+    "derivative_passes": 21804
+  },
+  "phase_times": {
+    "gradient_q": 593.9160860000502,
+    "hessian_solves": 66.38328530004219,
+    "hessian_assembly": 73.85388260000036,
+    "mesh_morph": 0.4160246000101324,
+    "stiffness_assembly": 87.77845510002408,
+    "factorization": 241.18929279999975,
+    "state_solves": 11.579278499984866
+  },
+  "total_seconds": 1045.8717099999994,
+  "peak_rss_mb": null,
+  "lambda_first": 0.004198279626195341,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

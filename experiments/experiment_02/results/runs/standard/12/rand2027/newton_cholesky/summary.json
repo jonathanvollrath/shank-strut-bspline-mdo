@@ -1,0 +1,73 @@
+{
+  "method": "newton_cholesky",
+  "method_title": "Newton-Cholesky",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2027",
+  "status": "budget exhausted",
+  "converged": false,
+  "stopped_reason": "max accepted steps (150) reached",
+  "J0": 2.378685891613359,
+  "J_initial": 2.50082030220434,
+  "J_final": 2.15668907182128,
+  "J_final_cases": [
+    1.8438165790726508,
+    2.469561564569909
+  ],
+  "F_initial": 1.051345329377702,
+  "F_final": 0.9066724948532368,
+  "reduction": 0.13760734031138755,
+  "final_r": [
+    1.2215510178453302,
+    1.1787839850722543,
+    1.1725269060283008,
+    1.1067994816592206,
+    1.0631340389080028,
+    1.005747488376626,
+    0.9635759819534907,
+    0.9184925274742791,
+    0.9003141661588326,
+    0.8883405806146019,
+    0.7973798774573223,
+    0.8112640590450152
+  ],
+  "final_projected_residual": 0.06780815288267117,
+  "final_equality_error": 4.440892098500626e-16,
+  "accepted_steps": 150,
+  "attempted_trials": 150,
+  "objective_evaluations": 151,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 151,
+    "cache_hits": 601,
+    "stiffness_assemblies": 151,
+    "stiffness_factorizations": 151,
+    "state_solve_calls": 151,
+    "state_solve_columns": 302,
+    "linesearch_solve_calls": 150,
+    "linesearch_solve_columns": 300,
+    "hessian_solve_calls": 150,
+    "hessian_solve_columns": 3600,
+    "derivative_passes": 1812
+  },
+  "phase_times": {
+    "mesh_morph": 0.015410999974847073,
+    "stiffness_assembly": 6.458210000004328,
+    "factorization": 18.21579749999364,
+    "state_solves": 0.8542267000120773,
+    "gradient_q": 49.7287056000132,
+    "hessian_solves": 5.596836399985477,
+    "hessian_assembly": 6.0600095999652694
+  },
+  "total_seconds": 84.0283352999977,
+  "peak_rss_mb": null,
+  "lambda_first": 0.00461691627667111,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

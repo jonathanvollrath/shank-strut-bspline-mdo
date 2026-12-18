@@ -1,0 +1,73 @@
+{
+  "method": "newton_cholesky",
+  "method_title": "Newton-Cholesky",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "tipheavy",
+  "status": "budget exhausted",
+  "converged": false,
+  "stopped_reason": "max accepted steps (150) reached",
+  "J0": 2.378685891613359,
+  "J_initial": 3.585954914008331,
+  "J_final": 2.236341216932141,
+  "J_final_cases": [
+    2.0018122548413704,
+    2.4708701790229113
+  ],
+  "F_initial": 1.50753612599776,
+  "F_final": 0.9401582717654781,
+  "reduction": 0.37636103337607507,
+  "final_r": [
+    1.1883132834564907,
+    1.1479224181787502,
+    1.1403010496122918,
+    1.0759580973391116,
+    1.0291541307860455,
+    0.9668155883834981,
+    0.9186400772772543,
+    0.9112817662775727,
+    0.9265270746374856,
+    0.9840070718415547,
+    0.936267444349728,
+    0.9568756883211446
+  ],
+  "final_projected_residual": 0.10660008076921346,
+  "final_equality_error": 0.0,
+  "accepted_steps": 150,
+  "attempted_trials": 150,
+  "objective_evaluations": 151,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 151,
+    "cache_hits": 601,
+    "stiffness_assemblies": 151,
+    "stiffness_factorizations": 151,
+    "state_solve_calls": 151,
+    "state_solve_columns": 302,
+    "linesearch_solve_calls": 150,
+    "linesearch_solve_columns": 300,
+    "hessian_solve_calls": 150,
+    "hessian_solve_columns": 3600,
+    "derivative_passes": 1812
+  },
+  "phase_times": {
+    "mesh_morph": 0.015792100010003196,
+    "stiffness_assembly": 6.441555100034748,
+    "factorization": 18.1304955999949,
+    "state_solves": 0.8484111999969173,
+    "gradient_q": 49.62033489996247,
+    "hessian_solves": 5.6421824999961245,
+    "hessian_assembly": 6.128249500001402
+  },
+  "total_seconds": 83.85208939999939,
+  "peak_rss_mb": null,
+  "lambda_first": 0.010478214271275913,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

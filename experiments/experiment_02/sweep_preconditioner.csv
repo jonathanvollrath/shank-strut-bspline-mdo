@@ -1,0 +1,5 @@
+preconditioner,method,status,J_final,accepted_steps,residual,cg_total_iterations,seconds
+none,newton_cg_explicit,budget exhausted,2.150587367699976,150,0.06957062042578266,1976,81.97051999999894
+none,newton_cg_matrix_free,budget exhausted,2.150587367651188,150,0.06957062042337814,2122,107.20196170000054
+jacobi,newton_cg_explicit,budget exhausted,2.150587367560154,150,0.06957062040884876,1909,81.69932130000234
+jacobi,newton_cg_matrix_free,budget exhausted,2.1505873675372755,150,0.06957062040503759,1997,122.06868119999854

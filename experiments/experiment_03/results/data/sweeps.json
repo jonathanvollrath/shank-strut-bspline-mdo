@@ -1,0 +1,124 @@
+{
+  "m": 8,
+  "mesh": "standard",
+  "beta_sweep": [
+    {
+      "beta": 1e-06,
+      "status": "budget exhausted",
+      "J_final": 0.8078932062273833,
+      "F_final": 0.7084610365528629,
+      "accepted_steps": 40,
+      "residual": 0.0614136383434849,
+      "seconds": 380.92401610000525
+    },
+    {
+      "beta": 0.0001,
+      "status": "budget exhausted",
+      "J_final": 0.807745042914004,
+      "F_final": 0.7083311085700964,
+      "accepted_steps": 40,
+      "residual": 0.061417525032278375,
+      "seconds": 383.9214315999998
+    },
+    {
+      "beta": 0.01,
+      "status": "budget exhausted",
+      "J_final": 0.8166541171003476,
+      "F_final": 0.7161436905848125,
+      "accepted_steps": 40,
+      "residual": 0.06334229346327169,
+      "seconds": 381.9442749000009
+    }
+  ],
+  "cg_tolerance_sweep": [
+    {
+      "tolerance": 0.001,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 0.611066836624884,
+      "accepted_steps": 40,
+      "residual": 0.010362522721929723,
+      "cg_total_iterations": 29998,
+      "seconds": 382.2548289999977
+    },
+    {
+      "tolerance": 1e-05,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 0.6388923696466418,
+      "accepted_steps": 40,
+      "residual": 0.03100727582765095,
+      "cg_total_iterations": 8822,
+      "seconds": 381.2916880999983
+    },
+    {
+      "tolerance": 1e-08,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 0.8077450428850083,
+      "accepted_steps": 40,
+      "residual": 0.06141752502719888,
+      "cg_total_iterations": 5312,
+      "seconds": 379.7086851000058
+    },
+    {
+      "tolerance": 0.001,
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 0.6490101417205631,
+      "accepted_steps": 23,
+      "residual": 0.01543759511185766,
+      "cg_total_iterations": 15367,
+      "seconds": 1803.7844161999965
+    }
+  ],
+  "trace_probe_sweep": [
+    {
+      "probe_count": 8,
+      "status": "budget exhausted",
+      "J_final": 0.8077403046817357,
+      "lambda_first": 0.0008090497101464321,
+      "accepted_steps": 40,
+      "residual": 0.06141770540138958,
+      "seconds": 381.3034975000046
+    },
+    {
+      "probe_count": 16,
+      "status": "budget exhausted",
+      "J_final": 0.807745042914004,
+      "lambda_first": 0.0007800123350516732,
+      "accepted_steps": 40,
+      "residual": 0.061417525032278375,
+      "seconds": 382.9281723000022
+    },
+    {
+      "probe_count": 32,
+      "status": "budget exhausted",
+      "J_final": 0.8077542483684748,
+      "lambda_first": 0.0007181463231388736,
+      "accepted_steps": 40,
+      "residual": 0.06141685006153308,
+      "seconds": 383.25782149999577
+    },
+    {
+      "probe_count": 64,
+      "status": "budget exhausted",
+      "J_final": 0.8077510118479402,
+      "lambda_first": 0.0007393375912714714,
+      "accepted_steps": 40,
+      "residual": 0.061417083651392534,
+      "seconds": 380.70216139999684
+    }
+  ],
+  "exact_trace_diagnostic": {
+    "trace_exact_value": 441.0089939490686,
+    "trace_exact_matrix_free_value": 441.0089939490683,
+    "trace_exact_matrix_free_seconds": 2.7516759999998612,
+    "trace_probe_value_explicit": 448.6582720672529,
+    "trace_probe_value_matrix_free": 448.65827206725294,
+    "trace_probe_seconds_matrix_free": 1.1913209999911487,
+    "lambda_exact": 0.0012250249831918573,
+    "lambda_probe": 0.0012462729779645916
+  },
+  "seconds": 5952.0416703999945
+}

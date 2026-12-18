@@ -1,0 +1,73 @@
+{
+  "method": "newton_cg_explicit",
+  "method_title": "Newton-explicit CG",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2027",
+  "status": "budget exhausted",
+  "converged": false,
+  "stopped_reason": "max accepted steps (150) reached",
+  "J0": 2.378685891613359,
+  "J_initial": 2.50082030220434,
+  "J_final": 2.1566890717632896,
+  "J_final_cases": [
+    1.8438165790029368,
+    2.469561564523642
+  ],
+  "F_initial": 1.051345329377702,
+  "F_final": 0.9066724948288575,
+  "reduction": 0.1376073403345761,
+  "final_r": [
+    1.2215510178404054,
+    1.1787839850635564,
+    1.1725269060240715,
+    1.1067994816644744,
+    1.0631340389149828,
+    1.0057474883849178,
+    0.9635759819627654,
+    0.9184925274880602,
+    0.9003141661524143,
+    0.8883405805931568,
+    0.7973798774212184,
+    0.8112640590679011
+  ],
+  "final_projected_residual": 0.06780815286582809,
+  "final_equality_error": 1.1102230246251565e-16,
+  "accepted_steps": 150,
+  "attempted_trials": 150,
+  "objective_evaluations": 151,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 151,
+    "cache_hits": 601,
+    "stiffness_assemblies": 151,
+    "stiffness_factorizations": 151,
+    "state_solve_calls": 151,
+    "state_solve_columns": 302,
+    "linesearch_solve_calls": 150,
+    "linesearch_solve_columns": 300,
+    "hessian_solve_calls": 150,
+    "hessian_solve_columns": 3600,
+    "derivative_passes": 1812
+  },
+  "phase_times": {
+    "mesh_morph": 0.015153299980738666,
+    "stiffness_assembly": 6.43766370000958,
+    "factorization": 18.203957099987747,
+    "state_solves": 0.8485876000122516,
+    "gradient_q": 49.346797700000025,
+    "hessian_solves": 5.590419200030738,
+    "hessian_assembly": 6.055763900021702
+  },
+  "total_seconds": 83.58846350000022,
+  "peak_rss_mb": null,
+  "lambda_first": 0.00461691627667111,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

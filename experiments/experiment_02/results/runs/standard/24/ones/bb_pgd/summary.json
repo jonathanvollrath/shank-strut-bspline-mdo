@@ -1,0 +1,91 @@
+{
+  "method": "bb_pgd",
+  "method_title": "BB-PGD (spectral)",
+  "mesh_level": "standard",
+  "n": 24,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.3786858915053677,
+  "J_initial": 2.3786858915053677,
+  "J_final": 2.0718184989461452,
+  "J_final_cases": [
+    1.7300525763405523,
+    2.4135844215517377
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8709928899586572,
+  "reduction": 0.1290071100413428,
+  "final_r": [
+    1.2703272840842128,
+    1.1900144002162183,
+    1.2312053164425167,
+    1.186194697630533,
+    1.1755875847730852,
+    1.1478739838255732,
+    1.128668596780388,
+    1.1052872263046836,
+    1.0842526360594662,
+    1.0623421432370515,
+    1.041411979875759,
+    1.0205846459806267,
+    1.0007659907022572,
+    0.9812306860298264,
+    0.9636491681950335,
+    0.9455445471856034,
+    0.932366470921919,
+    0.9141862946457635,
+    0.9113683982449392,
+    0.8839072706534999,
+    0.9265122874177055,
+    0.6030298441003181,
+    0.4,
+    0.4
+  ],
+  "final_projected_residual": 4.098658477058592e-07,
+  "final_equality_error": 1.1102230246251565e-16,
+  "accepted_steps": 33,
+  "attempted_trials": 215,
+  "objective_evaluations": 98,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 23,
+      "seconds": 21.454952999998568,
+      "residual": 8.985481345646917e-07
+    },
+    "residual_1e-06": {
+      "iteration": 23,
+      "seconds": 21.454954499999076,
+      "residual": 8.985481345646917e-07
+    }
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 98,
+    "cache_hits": 185,
+    "stiffness_assemblies": 98,
+    "stiffness_factorizations": 98,
+    "state_solve_calls": 98,
+    "state_solve_columns": 196,
+    "linesearch_solve_calls": 98,
+    "linesearch_solve_columns": 196,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 744
+  },
+  "phase_times": {
+    "gradient_q": 20.758033100006287,
+    "mesh_morph": 0.011447499995483668,
+    "stiffness_assembly": 4.0577311999950325,
+    "factorization": 11.68948609999461,
+    "state_solves": 0.543533899997783
+  },
+  "total_seconds": 38.54306709999946,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

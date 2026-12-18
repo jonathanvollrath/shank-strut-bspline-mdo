@@ -1,0 +1,154 @@
+{
+  "n": 12,
+  "mesh": "standard",
+  "exact_lambda_diagnostic": {
+    "trace_exact_value": 477.0009741024618,
+    "trace_exact_matrix_free": {
+      "value": 477.000974102462,
+      "matvecs": 12,
+      "seconds": 0.06916410000121687,
+      "relative_difference_vs_explicit": 4.766733985628953e-16
+    },
+    "trace_probe_value_explicit": 503.7935551434409,
+    "trace_probe_value_matrix_free": 503.7935551434408,
+    "trace_probe_relative_difference": 2.2566155632786315e-16,
+    "probe_matvecs": 16,
+    "probe_seconds_matrix_free": 0.09961949999706121,
+    "lambda_exact": 0.003975008117520515,
+    "lambda_probe": 0.004198279626195341
+  },
+  "beta_sweep": [
+    {
+      "beta": 1e-06,
+      "status": "budget exhausted",
+      "J_final": 2.1505833313897287,
+      "F_final": 0.9041056404177357,
+      "accepted_steps": 150,
+      "residual": 0.06956879487977219,
+      "seconds": 82.65234550000241
+    },
+    {
+      "beta": 0.0001,
+      "status": "budget exhausted",
+      "J_final": 2.1505873677193517,
+      "F_final": 0.9041073372914747,
+      "accepted_steps": 150,
+      "residual": 0.06957062043092466,
+      "seconds": 82.52631160000237
+    },
+    {
+      "beta": 0.01,
+      "status": "budget exhausted",
+      "J_final": 2.1509896267238684,
+      "F_final": 0.9042764470532701,
+      "accepted_steps": 150,
+      "residual": 0.06975255851811812,
+      "seconds": 81.4326465999984
+    }
+  ],
+  "cg_tolerance_sweep": [
+    {
+      "tolerance": 0.001,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 2.1505873676722356,
+      "accepted_steps": 150,
+      "residual": 0.06957062042390993,
+      "cg_total_iterations": 3111,
+      "seconds": 82.98073499999737
+    },
+    {
+      "tolerance": 0.001,
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 2.1505873674900022,
+      "accepted_steps": 150,
+      "residual": 0.06957062040067996,
+      "cg_total_iterations": 3119,
+      "seconds": 113.48089910000272
+    },
+    {
+      "tolerance": 1e-05,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 2.1505873676472707,
+      "accepted_steps": 150,
+      "residual": 0.06957062041976603,
+      "cg_total_iterations": 2082,
+      "seconds": 82.52278660000229
+    },
+    {
+      "tolerance": 1e-05,
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 2.1505873675476743,
+      "accepted_steps": 150,
+      "residual": 0.06957062040784334,
+      "cg_total_iterations": 2613,
+      "seconds": 110.30953940000109
+    },
+    {
+      "tolerance": 1e-08,
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 2.150587367699976,
+      "accepted_steps": 150,
+      "residual": 0.06957062042578266,
+      "cg_total_iterations": 1976,
+      "seconds": 82.09981119999793
+    },
+    {
+      "tolerance": 1e-08,
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 2.150587367651188,
+      "accepted_steps": 150,
+      "residual": 0.06957062042337814,
+      "cg_total_iterations": 2122,
+      "seconds": 106.53131170000051
+    }
+  ],
+  "preconditioner_sweep": [
+    {
+      "preconditioner": "none",
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 2.150587367699976,
+      "accepted_steps": 150,
+      "residual": 0.06957062042578266,
+      "cg_total_iterations": 1976,
+      "seconds": 81.97051999999894
+    },
+    {
+      "preconditioner": "none",
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 2.150587367651188,
+      "accepted_steps": 150,
+      "residual": 0.06957062042337814,
+      "cg_total_iterations": 2122,
+      "seconds": 107.20196170000054
+    },
+    {
+      "preconditioner": "jacobi",
+      "method": "newton_cg_explicit",
+      "status": "budget exhausted",
+      "J_final": 2.150587367560154,
+      "accepted_steps": 150,
+      "residual": 0.06957062040884876,
+      "cg_total_iterations": 1909,
+      "seconds": 81.69932130000234
+    },
+    {
+      "preconditioner": "jacobi",
+      "method": "newton_cg_matrix_free",
+      "status": "budget exhausted",
+      "J_final": 2.1505873675372755,
+      "accepted_steps": 150,
+      "residual": 0.06957062040503759,
+      "cg_total_iterations": 1997,
+      "seconds": 122.06868119999854
+    }
+  ],
+  "seconds": 1223.6495398999978
+}

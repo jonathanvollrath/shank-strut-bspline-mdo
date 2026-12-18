@@ -1,0 +1,75 @@
+{
+  "method": "bb_pgd",
+  "method_title": "BB-PGD (spectral)",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "rand2027",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.50082030220434,
+  "J_final": 2.0764050657544986,
+  "J_final_cases": [
+    1.7325157399930646,
+    2.4202943915159323
+  ],
+  "F_initial": 1.051345329377702,
+  "F_final": 0.8729210834752812,
+  "reduction": 0.16971040905087897,
+  "final_r": [
+    1.2458775931059816,
+    1.203267749076686,
+    1.1936160404525007,
+    1.1331793625160282,
+    1.0801847571608758,
+    1.0421493165802616,
+    0.9689672316458753,
+    0.9792240041997704,
+    0.8432456352180926,
+    1.052617205792157,
+    0.5105429703615252,
+    0.4
+  ],
+  "final_projected_residual": 3.6434922274786175e-06,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 32,
+  "attempted_trials": 138,
+  "objective_evaluations": 96,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 29,
+      "seconds": 17.773502500000177,
+      "residual": 3.780377417106351e-06
+    },
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 96,
+    "cache_hits": 108,
+    "stiffness_assemblies": 96,
+    "stiffness_factorizations": 96,
+    "state_solve_calls": 96,
+    "state_solve_columns": 192,
+    "linesearch_solve_calls": 95,
+    "linesearch_solve_columns": 190,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 396
+  },
+  "phase_times": {
+    "mesh_morph": 0.008131499969749711,
+    "stiffness_assembly": 3.9786791000115045,
+    "factorization": 11.65363109999089,
+    "state_solves": 0.5632208999995783,
+    "gradient_q": 10.789166900005512
+  },
+  "total_seconds": 28.415656400000444,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

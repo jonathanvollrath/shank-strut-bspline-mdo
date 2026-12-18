@@ -1,0 +1,248 @@
+{
+  "case": "A",
+  "fd_steps": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "configs": {
+    "initial": {
+      "p": [
+        0.0
+      ],
+      "compliance": 2.34953343467936,
+      "KZ_solve_residual": 1.2353321435956664e-12,
+      "hessian_symmetry_error": 0.0,
+      "reference_step": 0.001,
+      "per_step": {
+        "0.1": {
+          "relative_error": 68.08248781241863,
+          "fd_symmetry_error": 0.0
+        },
+        "0.01": {
+          "relative_error": 68.11608732864417,
+          "fd_symmetry_error": 0.0
+        },
+        "0.001": {
+          "relative_error": 68.1163903255589,
+          "fd_symmetry_error": 0.0
+        },
+        "0.0001": {
+          "relative_error": 68.1161459622921,
+          "fd_symmetry_error": 0.0
+        }
+      },
+      "stability": {
+        "0.1": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.00048721681773898303
+        },
+        "0.01": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 8.483357521593416e-07
+        },
+        "0.001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 3.535532825851008e-06
+        },
+        "0.0001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.0
+        }
+      },
+      "comparison": {
+        "relative_error": 68.1163903255589,
+        "absolute_error": 18.924328162144157,
+        "fd_symmetry_error": 0.0,
+        "eigenvalues_approx": [
+          19.202151576915494
+        ],
+        "eigenvalues_fd_symmetrized": [
+          0.27782341477133876
+        ],
+        "norm_fd": 0.27782341477133876,
+        "norm_approx": 19.202151576915494
+      },
+      "beam_theory_hessian": 0.2819440121615232
+    },
+    "perturbed_minus": {
+      "p": [
+        -1.0
+      ],
+      "compliance": 3.214961334705598,
+      "KZ_solve_residual": 1.3294303170966777e-12,
+      "hessian_symmetry_error": 0.0,
+      "reference_step": 0.001,
+      "per_step": {
+        "0.1": {
+          "relative_error": 84.12524423197162,
+          "fd_symmetry_error": 0.0
+        },
+        "0.01": {
+          "relative_error": 84.17615584802097,
+          "fd_symmetry_error": 0.0
+        },
+        "0.001": {
+          "relative_error": 84.17663093242132,
+          "fd_symmetry_error": 0.0
+        },
+        "0.0001": {
+          "relative_error": 84.17699764485246,
+          "fd_symmetry_error": 0.0
+        }
+      },
+      "stability": {
+        "0.1": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.0006079678636788429
+        },
+        "0.01": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 9.883010369700346e-06
+        },
+        "0.001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 4.305317399213303e-06
+        },
+        "0.0001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.0
+        }
+      },
+      "comparison": {
+        "relative_error": 84.17663093242132,
+        "absolute_error": 39.413983647851786,
+        "fd_symmetry_error": 0.0,
+        "eigenvalues_approx": [
+          39.88221316964738
+        ],
+        "eigenvalues_fd_symmetrized": [
+          0.4682295217955934
+        ],
+        "norm_fd": 0.4682295217955934,
+        "norm_approx": 39.88221316964738
+      },
+      "beam_theory_hessian": 0.476290568104533
+    },
+    "perturbed_plus": {
+      "p": [
+        1.0
+      ],
+      "compliance": 1.768877617415603,
+      "KZ_solve_residual": 1.186449518384613e-12,
+      "hessian_symmetry_error": 0.0,
+      "reference_step": 0.001,
+      "per_step": {
+        "0.1": {
+          "relative_error": 56.2299369857932,
+          "fd_symmetry_error": 0.0
+        },
+        "0.01": {
+          "relative_error": 56.253008572109174,
+          "fd_symmetry_error": 0.0
+        },
+        "0.001": {
+          "relative_error": 56.25324468042043,
+          "fd_symmetry_error": 0.0
+        },
+        "0.0001": {
+          "relative_error": 56.2530978146017,
+          "fd_symmetry_error": 0.0
+        }
+      },
+      "stability": {
+        "0.1": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.00040469778630453307
+        },
+        "0.01": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 1.5587389160881123e-06
+        },
+        "0.001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 2.5651964276473257e-06
+        },
+        "0.0001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.0
+        }
+      },
+      "comparison": {
+        "relative_error": 56.25324468042043,
+        "absolute_error": 9.739154300592109,
+        "fd_symmetry_error": 0.0,
+        "eigenvalues_approx": [
+          9.912284834767
+        ],
+        "eigenvalues_fd_symmetrized": [
+          0.17313053417489233
+        ],
+        "norm_fd": 0.17313053417489233,
+        "norm_approx": 9.912284834767
+      },
+      "beam_theory_hessian": 0.17542587941311763
+    },
+    "random_interior": {
+      "p": [
+        0.82186814566789
+      ],
+      "compliance": 1.85703408353092,
+      "KZ_solve_residual": 1.2187342420712553e-12,
+      "hessian_symmetry_error": 0.0,
+      "reference_step": 0.001,
+      "per_step": {
+        "0.1": {
+          "relative_error": 58.10230980110064,
+          "fd_symmetry_error": 0.0
+        },
+        "0.01": {
+          "relative_error": 58.126916515086734,
+          "fd_symmetry_error": 0.0
+        },
+        "0.001": {
+          "relative_error": 58.12720867482232,
+          "fd_symmetry_error": 0.0
+        },
+        "0.0001": {
+          "relative_error": 58.12715409679402,
+          "fd_symmetry_error": 0.0
+        }
+      },
+      "stability": {
+        "0.1": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.00042036082476291296
+        },
+        "0.01": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 4.018165013308859e-06
+        },
+        "0.001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 9.230611339986567e-07
+        },
+        "0.0001": {
+          "symmetry_error": 0.0,
+          "relative_difference_vs_smallest_step": 0.0
+        }
+      },
+      "comparison": {
+        "relative_error": 58.12720867482232,
+        "absolute_error": 10.913294939988333,
+        "fd_symmetry_error": 0.0,
+        "eigenvalues_approx": [
+          11.101043417659778
+        ],
+        "eigenvalues_fd_symmetrized": [
+          0.18774847767144554
+        ],
+        "norm_fd": 0.18774847767144554,
+        "norm_approx": 11.101043417659778
+      },
+      "beam_theory_hessian": 0.19028153423927427
+    }
+  },
+  "seconds": 3.576641399995424
+}

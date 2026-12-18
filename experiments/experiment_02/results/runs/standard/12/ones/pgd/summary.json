@@ -1,0 +1,75 @@
+{
+  "method": "pgd",
+  "method_title": "PGD (plain, s = 1)",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.378685891613359,
+  "J_final": 2.0764050664790332,
+  "J_final_cases": [
+    1.7325137262366084,
+    2.420296406721458
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8729210837798757,
+  "reduction": 0.12707891622012435,
+  "final_r": [
+    1.2458561979550205,
+    1.2032952528244998,
+    1.1935978354753465,
+    1.1331847353259785,
+    1.0801932453998662,
+    1.042133719989025,
+    0.9689927562613079,
+    0.9791866486817014,
+    0.8432908723078363,
+    1.0525517771159936,
+    0.5105882733795492,
+    0.4
+  ],
+  "final_projected_residual": 4.667524774015774e-06,
+  "final_equality_error": 1.1102230246251565e-16,
+  "accepted_steps": 112,
+  "attempted_trials": 269,
+  "objective_evaluations": 179,
+  "milestones": {
+    "residual_1e-05": {
+      "iteration": 96,
+      "seconds": 48.53085520000059,
+      "residual": 9.35875587892987e-06
+    },
+    "residual_1e-06": null
+  },
+  "fallbacks": 0,
+  "fallback_events": [],
+  "counters": {
+    "evaluations": 179,
+    "cache_hits": 316,
+    "stiffness_assemblies": 179,
+    "stiffness_factorizations": 179,
+    "state_solve_calls": 179,
+    "state_solve_columns": 358,
+    "linesearch_solve_calls": 179,
+    "linesearch_solve_columns": 358,
+    "hessian_solve_calls": 0,
+    "hessian_solve_columns": 0,
+    "derivative_passes": 1344
+  },
+  "phase_times": {
+    "gradient_q": 35.76050640001267,
+    "mesh_morph": 0.01745929999560758,
+    "stiffness_assembly": 7.332520600002681,
+    "factorization": 20.755876499997612,
+    "state_solves": 1.0098802999891632
+  },
+  "total_seconds": 67.78673080000044,
+  "peak_rss_mb": null,
+  "lambda_first": null,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

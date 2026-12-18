@@ -1,0 +1,653 @@
+{
+  "mesh_level": "standard",
+  "m": 6,
+  "n": 36,
+  "seed": 2026,
+  "J0": 1.14034952461594,
+  "J0_cases": [
+    1.3526797434210416,
+    1.3526797434352447,
+    0.2910286493742297
+  ],
+  "geometry": {
+    "n_random": 3,
+    "partition_of_unity_error": 5.551115123125783e-16,
+    "linear_precision_error": 2.5579538487363607e-13,
+    "volume_weights_sum": 1.0,
+    "volume_weights_positive": true,
+    "surface_exactness_max_error_mm": 0.0,
+    "linked_derivative_ok": true,
+    "per_design": {
+      "uniform": {
+        "min_jacobian": 37.49999999999949,
+        "mesh_volume": 647999.9999999998,
+        "cad_volume": 648000.0,
+        "mesh_volume_relative_error": -3.593065488485642e-16,
+        "min_thickness_mm": 11.999999999999993,
+        "within_thickness_bounds": true,
+        "xy_invariance": 0.0,
+        "resultants": {
+          "case1": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -700.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 700.0,
+            "expected_moment_y": -5300.0
+          },
+          "case2": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2900.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 2900.0,
+            "expected_moment_y": -5300.0
+          },
+          "case3": {
+            "sum_fz": -20.000000000000004,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2400.0000000000005,
+            "moment_y": 3200.0000000000005,
+            "expected_moment_x": 2400.0,
+            "expected_moment_y": -3200.0
+          }
+        }
+      },
+      "random1": {
+        "min_jacobian": 24.118972724304033,
+        "mesh_volume": 647807.9472787066,
+        "cad_volume": 648000.0,
+        "mesh_volume_relative_error": -0.00029637765631699116,
+        "min_thickness_mm": 7.699959535550363,
+        "within_thickness_bounds": true,
+        "xy_invariance": 0.0,
+        "resultants": {
+          "case1": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -700.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 700.0,
+            "expected_moment_y": -5300.0
+          },
+          "case2": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2900.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 2900.0,
+            "expected_moment_y": -5300.0
+          },
+          "case3": {
+            "sum_fz": -20.000000000000004,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2400.0000000000005,
+            "moment_y": 3200.0000000000005,
+            "expected_moment_x": 2400.0,
+            "expected_moment_y": -3200.0
+          }
+        }
+      },
+      "random2": {
+        "min_jacobian": 24.0777281770182,
+        "mesh_volume": 647866.7526625816,
+        "cad_volume": 648000.0,
+        "mesh_volume_relative_error": -0.00020562860712712274,
+        "min_thickness_mm": 7.217449208130014,
+        "within_thickness_bounds": true,
+        "xy_invariance": 0.0,
+        "resultants": {
+          "case1": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -700.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 700.0,
+            "expected_moment_y": -5300.0
+          },
+          "case2": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2900.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 2900.0,
+            "expected_moment_y": -5300.0
+          },
+          "case3": {
+            "sum_fz": -20.000000000000004,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2400.0000000000005,
+            "moment_y": 3200.0000000000005,
+            "expected_moment_x": 2400.0,
+            "expected_moment_y": -3200.0
+          }
+        }
+      },
+      "random3": {
+        "min_jacobian": 27.726195265272917,
+        "mesh_volume": 648101.1593278833,
+        "cad_volume": 648000.0000000001,
+        "mesh_volume_relative_error": 0.0001561100738937607,
+        "min_thickness_mm": 8.462920181082993,
+        "within_thickness_bounds": true,
+        "xy_invariance": 0.0,
+        "resultants": {
+          "case1": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -700.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 700.0,
+            "expected_moment_y": -5300.0
+          },
+          "case2": {
+            "sum_fz": -20.000000000000007,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2900.0,
+            "moment_y": 5300.0,
+            "expected_moment_x": 2900.0,
+            "expected_moment_y": -5300.0
+          },
+          "case3": {
+            "sum_fz": -20.000000000000004,
+            "expected_sum_fz": -20.0,
+            "sum_fx": 0.0,
+            "sum_fy": 0.0,
+            "moment_x": -2400.0000000000005,
+            "moment_y": 3200.0000000000005,
+            "expected_moment_x": 2400.0,
+            "expected_moment_y": -3200.0
+          }
+        }
+      }
+    },
+    "passed": true
+  },
+  "chunked_products": {
+    "relative_error": 6.1658138327097285e-15,
+    "chunk_size": 6,
+    "n_chunks": 6,
+    "passed": true
+  },
+  "equilibrium": {
+    "n_free": 33300,
+    "symmetry_error": 5.724419562491589e-17,
+    "lambda_min": 0.07826453750781061,
+    "lambda_max": 3174670.592098904,
+    "positive_definite": true,
+    "per_case": {
+      "case1": {
+        "residual_relative": 5.610003075748107e-10,
+        "fTu_minus_2U_relative": 1.9021071854462852e-11,
+        "uTKu_minus_fTu_relative": 1.902107185410105e-11
+      },
+      "case2": {
+        "residual_relative": 5.468712767944213e-10,
+        "fTu_minus_2U_relative": 1.913827612873082e-11,
+        "uTKu_minus_fTu_relative": 1.9138440280742013e-11
+      },
+      "case3": {
+        "residual_relative": 3.5030494988935027e-10,
+        "fTu_minus_2U_relative": 6.450313934174467e-11,
+        "uTKu_minus_fTu_relative": 6.450313934590533e-11
+      }
+    },
+    "baseline_reflection": {
+      "J_case1": 1.3526797434210416,
+      "J_case2": 1.3526797434352447,
+      "relative_difference": 1.0499959966843073e-11
+    },
+    "reaction_checks": {
+      "case1": {
+        "reaction_fz": 19.99999999834629,
+        "expected_fz": 20.0,
+        "reaction_moment": [
+          699.999999921858,
+          -5299.999999653851,
+          -2.779364649541094e-08
+        ],
+        "expected_moment": [
+          700.0,
+          -5300.0,
+          0.0
+        ],
+        "moment_error": 3.5594645379723493e-07
+      },
+      "case2": {
+        "reaction_fz": 19.99999999853954,
+        "expected_fz": 20.0,
+        "reaction_moment": [
+          2899.999999930824,
+          -5299.999999690692,
+          -2.982403657370014e-08
+        ],
+        "expected_moment": [
+          2900.0,
+          -5300.0,
+          0.0
+        ],
+        "moment_error": 3.183494918252018e-07
+      },
+      "case3": {
+        "reaction_fz": 19.999999999305707,
+        "expected_fz": 20.0,
+        "reaction_moment": [
+          2399.999999968046,
+          -3199.9999998563158,
+          -1.383699554935447e-08
+        ],
+        "expected_moment": [
+          2400.0,
+          -3200.0,
+          0.0
+        ],
+        "moment_error": 1.4784348230314913e-07
+      }
+    },
+    "passed": true
+  },
+  "gradient": {
+    "uniform": {
+      "best_eps": 0.001,
+      "best_scaled_error": 6.874525172034796e-08,
+      "kernel_vs_production_relative": 1.0031752657903735e-12,
+      "per_eps": {
+        "0.001": {
+          "max_absolute_error": 6.874525172034796e-08,
+          "max_scaled_error": 6.874525172034796e-08
+        },
+        "0.0001": {
+          "max_absolute_error": 4.9492390973363e-07,
+          "max_scaled_error": 4.9492390973363e-07
+        },
+        "1e-05": {
+          "max_absolute_error": 7.160372894314364e-06,
+          "max_scaled_error": 7.160372894314364e-06
+        },
+        "1e-06": {
+          "max_absolute_error": 3.629899084322055e-05,
+          "max_scaled_error": 3.629899084322055e-05
+        },
+        "1e-07": {
+          "max_absolute_error": 0.0006891373211235646,
+          "max_scaled_error": 0.0006891373211235646
+        }
+      }
+    },
+    "asymmetric": {
+      "best_eps": 0.001,
+      "best_scaled_error": 6.660108295419853e-08,
+      "kernel_vs_production_relative": 9.043149972364829e-13,
+      "per_eps": {
+        "0.001": {
+          "max_absolute_error": 6.660108295419853e-08,
+          "max_scaled_error": 6.660108295419853e-08
+        },
+        "0.0001": {
+          "max_absolute_error": 3.528089848603422e-07,
+          "max_scaled_error": 3.528089848603422e-07
+        },
+        "1e-05": {
+          "max_absolute_error": 7.67195138220815e-06,
+          "max_scaled_error": 7.67195138220815e-06
+        },
+        "1e-06": {
+          "max_absolute_error": 5.124158377920254e-05,
+          "max_scaled_error": 5.124158377920254e-05
+        },
+        "1e-07": {
+          "max_absolute_error": 0.0006754216458096061,
+          "max_scaled_error": 0.0006754216458096061
+        }
+      }
+    }
+  },
+  "stiffness_derivative_fd": {
+    "r_0": {
+      "relative_error": 2.254576405654328e-10
+    },
+    "r_6": {
+      "relative_error": 2.0790776173260003e-10
+    },
+    "r_12": {
+      "relative_error": 2.0899674745783743e-10
+    },
+    "r_24": {
+      "relative_error": 2.0957351640887302e-10
+    },
+    "r_35": {
+      "relative_error": 2.1176727457576305e-10
+    }
+  },
+  "hessian": {
+    "n_vectors": 10,
+    "max_matvec_relative_error": 2.022262014584413e-14,
+    "median_matvec_relative_error": 1.0740280928824263e-14,
+    "hessian_symmetry_error": 0.0,
+    "eigenvalues": [
+      0.009072845466108481,
+      0.02518502039375948,
+      0.043900892893780366,
+      0.08231020802770175,
+      0.10225440353763236,
+      0.19095930851409906,
+      0.2863932372576589,
+      0.39370583731831355,
+      0.4953803182843969,
+      0.5661760386645001,
+      0.8243612712227939,
+      1.0089567047958998,
+      1.11171361689624,
+      1.3565812026531867,
+      1.9310300866437804,
+      2.084233620532029,
+      2.8041920132830827,
+      2.8574792659696735,
+      3.1842607786288415,
+      4.4557709077046015,
+      4.963055765877201,
+      5.183606937924693,
+      5.904628498879515,
+      8.164454038394117,
+      10.050699167200282,
+      10.246076740521419,
+      12.664720696183203,
+      13.26609791731356,
+      16.820185475495403,
+      22.007890587032502,
+      25.130078184253474,
+      27.2980052918489,
+      36.10566275977915,
+      51.43988731429532,
+      58.47602090166001,
+      109.47400609372175
+    ],
+    "lambda_min_unregularized": 0.009072845466108481,
+    "psd_unregularized": true,
+    "trace_probe_value": 448.6582720672529,
+    "lambda": 0.0012462729779645916,
+    "eigenvalues_regularized": [
+      0.010319118444063174,
+      0.02643129337172324,
+      0.04514716587174259,
+      0.08355648100566622,
+      0.10350067651560074,
+      0.19220558149206313,
+      0.2876395102356219,
+      0.39495211029628025,
+      0.49662659126235925,
+      0.567422311642456,
+      0.8256075442007517,
+      1.0102029777738648,
+      1.1129598898742035,
+      1.3578274756311504,
+      1.932276359621743,
+      2.0854798935099885,
+      2.8054382862610505,
+      2.8587255389476485,
+      3.185507051606809,
+      4.457017180682562,
+      4.964302038855167,
+      5.1848532109026575,
+      5.905874771857481,
+      8.165700311372083,
+      10.051945440178246,
+      10.247323013499363,
+      12.665966969161172,
+      13.267344190291523,
+      16.821431748473362,
+      22.009136860010447,
+      25.131324457231454,
+      27.299251564826857,
+      36.106909032757116,
+      51.441133587273264,
+      58.47726717463796,
+      109.47525236669972
+    ],
+    "spd_regularized": true,
+    "reduced_eigenvalues": [
+      0.010319137993291845,
+      0.026476201434344742,
+      0.04516292424402202,
+      0.08922801296095792,
+      0.10350079879762387,
+      0.19235396598173227,
+      0.28764400928691713,
+      0.39495211337022634,
+      0.49662686525042715,
+      0.7512112954896782,
+      1.0101726970637697,
+      1.025664340365159,
+      1.1134631300921962,
+      1.3583639423561689,
+      1.9323138088943752,
+      2.0854799010833966,
+      2.856793138747108,
+      3.1375046908450246,
+      4.376537065598294,
+      4.457017654774523,
+      4.964513874128044,
+      5.186399425825577,
+      5.90600847880796,
+      8.244842328012236,
+      10.2473215539909,
+      12.643933880250671,
+      13.265961461562652,
+      14.14045848015767,
+      16.973750253718123,
+      22.009814114110526,
+      27.29924554976647,
+      30.794888469487358,
+      40.756053240946116,
+      56.004709820749376,
+      58.501425849087724
+    ],
+    "reduced_positive": true,
+    "reduced_condition_number": 5669.216351900489,
+    "passed": true
+  },
+  "lanczos": {
+    "method": "Lanczos (60 iterations)",
+    "lambda_min_estimate": 0.009072845466828438,
+    "lambda_max_estimate": 109.47400609372232,
+    "condition_estimate": 12066.116026551343
+  },
+  "kernels_free": {
+    "n_free": 36,
+    "reduced_dimension": 35,
+    "lambda": 0.0012462729779645916,
+    "condition_number": 5669.21635189952,
+    "cholesky_residual": 4.2160778958669966e-16,
+    "cg_explicit_iterations": 55,
+    "cg_explicit_residual": 7.049119515469195e-09,
+    "cg_explicit_solution_error": 3.952897338817348e-09,
+    "cg_matrix_free_iterations": 58,
+    "cg_matrix_free_residual": 3.104734924315872e-09,
+    "cg_matrix_free_solution_error": 1.5683136600384785e-09,
+    "passed": true
+  },
+  "kernels_active": {
+    "n_free": 34,
+    "reduced_dimension": 33,
+    "lambda": 0.0012462729779645916,
+    "condition_number": 5424.462531328173,
+    "cholesky_residual": 5.774709157168074e-16,
+    "cg_explicit_iterations": 51,
+    "cg_explicit_residual": 6.598965910374685e-09,
+    "cg_explicit_solution_error": 3.6168006143006603e-09,
+    "cg_matrix_free_iterations": 55,
+    "cg_matrix_free_residual": 7.077711235086886e-09,
+    "cg_matrix_free_solution_error": 3.6119540870396276e-09,
+    "passed": true
+  },
+  "directional_hessian": {
+    "eps": 0.001,
+    "directions": [
+      {
+        "vTHv_approx": 10.812959823204972,
+        "vTHv_exact": 0.004207544398354833,
+        "ratio": 2569.89797360971,
+        "missing_term_relative": 310.74165393859744
+      },
+      {
+        "vTHv_approx": 18.023488073911434,
+        "vTHv_exact": 0.028265861225619405,
+        "ratio": 637.6415680402279,
+        "missing_term_relative": 243.21405392414385
+      },
+      {
+        "vTHv_approx": 14.916301756586265,
+        "vTHv_exact": -0.006749249508935236,
+        "ratio": -2210.0682063744694,
+        "missing_term_relative": 441.6711819771559
+      },
+      {
+        "vTHv_approx": 9.82881047284091,
+        "vTHv_exact": -0.005053969088325019,
+        "ratio": -1944.770595361588,
+        "missing_term_relative": 267.74384966782225
+      },
+      {
+        "vTHv_approx": 7.925122491490483,
+        "vTHv_exact": 0.0030115581686929447,
+        "ratio": 2631.568791822503,
+        "missing_term_relative": 273.75087849294266
+      }
+    ],
+    "mean_ratio": 336.8539063472767
+  },
+  "projection": {
+    "n_checks": 100,
+    "max_equality_error": 4.440892098500626e-16,
+    "max_bound_violation": 0.0,
+    "max_idempotence_error": 0.0,
+    "fixed_point_error": 0.0,
+    "passed": true
+  },
+  "qp_vs_slsqp": {
+    "n_problems": 15,
+    "max_solution_distance": 4.248139419184297e-08,
+    "max_kkt_violation": 0.0,
+    "max_equality_residual": 1.446843292249266e-17,
+    "non_optimal_statuses": 0,
+    "passed": true
+  },
+  "calculix": {
+    "executable": "C:/Users/Jonathan Vollrath/AppData/Local/Programs/calculix/ccx.exe",
+    "rows": [
+      {
+        "checkpoint": "baseline",
+        "case": "case1",
+        "J_model": 1.3526797434210416,
+        "J_calculix": 1.3526797425925927,
+        "J_relative_difference": 6.124501154791336e-10,
+        "displacement_rms_relative": 6.364220897501691e-08,
+        "displacement_max_relative": 6.013015828621643e-08,
+        "reaction_sum_z": 19.99999719700001,
+        "reaction_moment_x": 699.9994411199993,
+        "reaction_moment_y": -5300.000037600001,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 700.0,
+        "expected_reaction_moment_y": -5300.0
+      },
+      {
+        "checkpoint": "baseline",
+        "case": "case2",
+        "J_model": 1.3526797434352447,
+        "J_calculix": 1.3526797425925925,
+        "J_relative_difference": 6.229502395911908e-10,
+        "displacement_rms_relative": 6.364229846401944e-08,
+        "displacement_max_relative": 6.012090456007418e-08,
+        "reaction_sum_z": 19.999997197000013,
+        "reaction_moment_x": 2900.00005434,
+        "reaction_moment_y": -5300.000037599999,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 2900.0,
+        "expected_reaction_moment_y": -5300.0
+      },
+      {
+        "checkpoint": "baseline",
+        "case": "case3",
+        "J_model": 0.2910286493742297,
+        "J_calculix": 0.29102865958333346,
+        "J_relative_difference": 3.507937725899812e-08,
+        "displacement_rms_relative": 1.2836972703001553e-07,
+        "displacement_max_relative": 1.451209142243451e-07,
+        "reaction_sum_z": 19.999996453600023,
+        "reaction_moment_x": 2399.9994984450004,
+        "reaction_moment_y": -3200.0000112000016,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 2400.0,
+        "expected_reaction_moment_y": -3200.0
+      },
+      {
+        "checkpoint": "intermediate",
+        "case": "case1",
+        "J_model": 1.4468974444082798,
+        "J_calculix": 1.4468974370370362,
+        "J_relative_difference": 5.0945169914993066e-09,
+        "displacement_rms_relative": 6.010453249688713e-08,
+        "displacement_max_relative": 5.642696869537953e-08,
+        "reaction_sum_z": 19.999995809999962,
+        "reaction_moment_x": 699.9997644033992,
+        "reaction_moment_y": -5300.000074932364,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 700.0,
+        "expected_reaction_moment_y": -5300.0
+      },
+      {
+        "checkpoint": "intermediate",
+        "case": "case2",
+        "J_model": 1.4161297998973572,
+        "J_calculix": 1.4161298018518516,
+        "J_relative_difference": 1.3801661007974482e-09,
+        "displacement_rms_relative": 6.088914085572266e-08,
+        "displacement_max_relative": 5.763402669689372e-08,
+        "reaction_sum_z": 19.999999241000012,
+        "reaction_moment_x": 2900.0002849297975,
+        "reaction_moment_y": -5300.000087265338,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 2900.0,
+        "expected_reaction_moment_y": -5300.0
+      },
+      {
+        "checkpoint": "intermediate",
+        "case": "case3",
+        "J_model": 0.3147814172297989,
+        "J_calculix": 0.3147814108333333,
+        "J_relative_difference": 2.032034067077577e-08,
+        "displacement_rms_relative": 1.2202110332077972e-07,
+        "displacement_max_relative": 1.3839741197549595e-07,
+        "reaction_sum_z": 19.999999252699986,
+        "reaction_moment_x": 2399.9996915712672,
+        "reaction_moment_y": -3200.000010597203,
+        "expected_reaction_sum_z": 20.0,
+        "expected_reaction_moment_x": 2400.0,
+        "expected_reaction_moment_y": -3200.0
+      }
+    ]
+  },
+  "seconds": 1053.4032372000001
+}

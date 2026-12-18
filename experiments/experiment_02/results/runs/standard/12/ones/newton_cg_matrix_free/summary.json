@@ -1,0 +1,76 @@
+{
+  "method": "newton_cg_matrix_free",
+  "method_title": "Newton-matrix-free CG",
+  "mesh_level": "standard",
+  "n": 12,
+  "seed_label": "ones",
+  "status": "line-search failure",
+  "converged": false,
+  "stopped_reason": "no accepted step above 2^-30 (fallback included)",
+  "J0": 2.378685891613359,
+  "J_initial": 2.378685891613359,
+  "J_final": 2.0764050928432027,
+  "J_final_cases": [
+    1.7325327005723214,
+    2.420277507669431
+  ],
+  "F_initial": 1.0,
+  "F_final": 0.8729210948633775,
+  "reduction": 0.12707890513662246,
+  "final_r": [
+    1.24583855600201,
+    1.2033214557592058,
+    1.193555366298102,
+    1.1332117697244453,
+    1.0801626677411211,
+    1.0421499538180814,
+    0.9689816739885806,
+    0.9791586306708655,
+    0.8433759857759838,
+    1.0522720354428796,
+    0.5109368001901677,
+    0.4
+  ],
+  "final_projected_residual": 7.224412666906321e-05,
+  "final_equality_error": 2.220446049250313e-16,
+  "accepted_steps": 1818,
+  "attempted_trials": 2036,
+  "objective_evaluations": 1957,
+  "milestones": {
+    "residual_1e-05": null,
+    "residual_1e-06": null
+  },
+  "fallbacks": 3,
+  "fallback_events": [
+    "iteration 1816: line search failed on the QP direction; PGD fallback",
+    "iteration 1817: line search failed on the QP direction; PGD fallback",
+    "iteration 1818: line search failed on the QP direction; PGD fallback"
+  ],
+  "counters": {
+    "evaluations": 1957,
+    "cache_hits": 66291,
+    "stiffness_assemblies": 1962,
+    "stiffness_factorizations": 1962,
+    "state_solve_calls": 1957,
+    "state_solve_columns": 3914,
+    "linesearch_solve_calls": 1957,
+    "linesearch_solve_columns": 3914,
+    "hessian_solve_calls": 60755,
+    "hessian_solve_columns": 121510,
+    "derivative_passes": 21828
+  },
+  "phase_times": {
+    "gradient_q": 590.2148225000255,
+    "hessian_solves": 310.33235259989306,
+    "mesh_morph": 0.20941600003061467,
+    "stiffness_assembly": 82.79478370000834,
+    "factorization": 230.24028459995498,
+    "state_solves": 11.014920500056178
+  },
+  "total_seconds": 1328.4441026999993,
+  "peak_rss_mb": null,
+  "lambda_first": 0.0041982796261953404,
+  "objective_gap": null,
+  "best_reference_F": null,
+  "run_dir": null
+}

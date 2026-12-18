@@ -1,0 +1,565 @@
+{
+  "case": "B",
+  "beta_values": [
+    1e-08,
+    1e-06,
+    0.0001,
+    0.01,
+    1.0
+  ],
+  "configs": {
+    "initial": {
+      "p": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "structural": {
+        "n_dof": 14040,
+        "symmetry_error": 4.7909416329223543e-17,
+        "sparse_lu_ok": true,
+        "lambda_min": 0.00010987711884075659,
+        "lambda_max": 746229.8692770645,
+        "eigen_estimate_seconds": 0.6710571000003256,
+        "eigen_estimate_ok": true
+      },
+      "systems": [
+        {
+          "beta": 1e-08,
+          "trace_scale": 0.6296937878319916,
+          "lambda": 6.296937878319916e-09,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009239725260287665,
+            0.03368912131648755,
+            0.06351893614701391,
+            0.1759946702707587,
+            0.23019167958373118,
+            0.6114862731387941,
+            1.65923587583133,
+            2.2541940714830324
+          ],
+          "lambda_min": 0.009239725260287665,
+          "lambda_max": 2.2541940714830324,
+          "condition_number": 243.967651416169,
+          "condition_number_formula": 243.96765141616683,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1e-06,
+          "trace_scale": 0.6296937878319916,
+          "lambda": 6.296937878319915e-07,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009240348657137952,
+            0.033689744713337376,
+            0.06351955954386393,
+            0.17599529366760844,
+            0.23019230298058144,
+            0.6114868965356447,
+            1.65923649922818,
+            2.254194694879883
+          ],
+          "lambda_min": 0.009240348657137952,
+          "lambda_max": 2.254194694879883,
+          "condition_number": 243.95125968959738,
+          "condition_number_formula": 243.95125968960397,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.0001,
+          "trace_scale": 0.6296937878319916,
+          "lambda": 6.296937878319916e-05,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009302688342133056,
+            0.03375208439833289,
+            0.06358189922885911,
+            0.1760576333526041,
+            0.23025464266557702,
+            0.6115492362206393,
+            1.659298838913175,
+            2.2542570345648776
+          ],
+          "lambda_min": 0.009302688342133056,
+          "lambda_max": 2.2542570345648776,
+          "condition_number": 242.32318139209946,
+          "condition_number_formula": 242.3231813920992,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.01,
+          "trace_scale": 0.6296937878319916,
+          "lambda": 0.006296937878319916,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.015536656841670155,
+            0.03998605289786951,
+            0.06981586772839621,
+            0.18229160185214066,
+            0.23648861116511385,
+            0.6177832047201764,
+            1.6655328074127118,
+            2.260491003064415
+          ],
+          "lambda_min": 0.015536656841670155,
+          "lambda_max": 2.260491003064415,
+          "condition_number": 145.49404200018472,
+          "condition_number_formula": 145.49404200018816,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1.0,
+          "trace_scale": 0.6296937878319916,
+          "lambda": 0.6296937878319916,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.6389335067953414,
+            0.6633829028515412,
+            0.6932127176820674,
+            0.8056884518058123,
+            0.8598854611187849,
+            1.241180054673847,
+            2.288929657366385,
+            2.883887853018086
+          ],
+          "lambda_min": 0.6389335067953414,
+          "lambda_max": 2.883887853018086,
+          "condition_number": 4.513596207346553,
+          "condition_number_formula": 4.513596207346553,
+          "cholesky_ok": true,
+          "positive_definite": true
+        }
+      ]
+    },
+    "perturbed_alternating": {
+      "p": [
+        0.5,
+        -0.5,
+        0.5,
+        -0.5,
+        0.5,
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "structural": {
+        "n_dof": 14040,
+        "symmetry_error": 4.906221046021059e-17,
+        "sparse_lu_ok": true,
+        "lambda_min": 0.00010761030628670963,
+        "lambda_max": 746238.3834408849,
+        "eigen_estimate_seconds": 0.6379022999899462,
+        "eigen_estimate_ok": true
+      },
+      "systems": [
+        {
+          "beta": 1e-08,
+          "trace_scale": 0.7645021964825067,
+          "lambda": 7.645021964825068e-09,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.01032150402289712,
+            0.03862964346907995,
+            0.07408477669556093,
+            0.2086399440681024,
+            0.2749618174206359,
+            0.7267543515924443,
+            2.021637701365941,
+            2.760987894385567
+          ],
+          "lambda_min": 0.01032150402289712,
+          "lambda_max": 2.760987894385567,
+          "condition_number": 267.4986017794131,
+          "condition_number_formula": 267.4986017794052,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1e-06,
+          "trace_scale": 0.7645021964825067,
+          "lambda": 7.645021964825067e-07,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.010322260880071595,
+            0.03863040032625437,
+            0.07408553355273537,
+            0.20864070092527695,
+            0.2749625742778104,
+            0.7267551084496192,
+            2.0216384582231153,
+            2.7609886512427404
+          ],
+          "lambda_min": 0.010322260880071595,
+          "lambda_max": 2.7609886512427404,
+          "condition_number": 267.4790613530386,
+          "condition_number_formula": 267.4790613530297,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.0001,
+          "trace_scale": 0.7645021964825067,
+          "lambda": 7.645021964825068e-05,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.010397946597523838,
+            0.03870608604370613,
+            0.07416121927018743,
+            0.20871638664272882,
+            0.2750382599952621,
+            0.726830794167071,
+            2.0217141439405677,
+            2.7610643369601937
+          ],
+          "lambda_min": 0.010397946597523838,
+          "lambda_max": 2.7610643369601937,
+          "condition_number": 265.539384248974,
+          "condition_number_formula": 265.5393842489771,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.01,
+          "trace_scale": 0.7645021964825067,
+          "lambda": 0.007645021964825067,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.01796651834270074,
+            0.04627465778888299,
+            0.08172979101536419,
+            0.2162849583879055,
+            0.2826068317404387,
+            0.7343993659122475,
+            2.0292827156857456,
+            2.7686329087053703
+          ],
+          "lambda_min": 0.01796651834270074,
+          "lambda_max": 2.7686329087053703,
+          "condition_number": 154.09957877733072,
+          "condition_number_formula": 154.09957877733257,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1.0,
+          "trace_scale": 0.7645021964825067,
+          "lambda": 0.7645021964825067,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.774823692860382,
+            0.8031318323065647,
+            0.8385869655330455,
+            0.9731421329055875,
+            1.03946400625812,
+            1.4912565404299294,
+            2.786139890203426,
+            3.525490083223052
+          ],
+          "lambda_min": 0.774823692860382,
+          "lambda_max": 3.525490083223052,
+          "condition_number": 4.550054568166543,
+          "condition_number_formula": 4.5500545681665425,
+          "cholesky_ok": true,
+          "positive_definite": true
+        }
+      ]
+    },
+    "perturbed_graded": {
+      "p": [
+        0.8,
+        0.6,
+        0.4,
+        0.2,
+        -0.2,
+        -0.4,
+        -0.6,
+        -0.8
+      ],
+      "structural": {
+        "n_dof": 14040,
+        "symmetry_error": 4.886671316807251e-17,
+        "sparse_lu_ok": true,
+        "lambda_min": 0.00010852883037963734,
+        "lambda_max": 747919.6596744498,
+        "eigen_estimate_seconds": 0.4810919999727048,
+        "eigen_estimate_ok": true
+      },
+      "systems": [
+        {
+          "beta": 1e-08,
+          "trace_scale": 0.6982628582107642,
+          "lambda": 6.982628582107642e-09,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009868202223684433,
+            0.03654399018197759,
+            0.06963950803832507,
+            0.19288546300975873,
+            0.25246546130585706,
+            0.6789075039949124,
+            1.84246799260649,
+            2.503324800186138
+          ],
+          "lambda_min": 0.009868202223684433,
+          "lambda_max": 2.503324800186138,
+          "condition_number": 253.67587159675028,
+          "condition_number_formula": 253.67587159675116,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1e-06,
+          "trace_scale": 0.6982628582107642,
+          "lambda": 6.982628582107641e-07,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009868893503914048,
+            0.03654468146220714,
+            0.06964019931855463,
+            0.19288615428998832,
+            0.25246615258608646,
+            0.6789081952751421,
+            1.8424686838867195,
+            2.5033254914663683
+          ],
+          "lambda_min": 0.009868893503914048,
+          "lambda_max": 2.5033254914663683,
+          "condition_number": 253.65817256752624,
+          "condition_number_formula": 253.65817256752663,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.0001,
+          "trace_scale": 0.6982628582107642,
+          "lambda": 6.982628582107642e-05,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.009938021526877084,
+            0.03661380948516991,
+            0.06970932734151751,
+            0.1929552823129512,
+            0.25253528060904945,
+            0.6789773232981056,
+            1.8425378119096825,
+            2.5033946194893297
+          ],
+          "lambda_min": 0.009938021526877084,
+          "lambda_max": 2.5033946194893297,
+          "condition_number": 251.90070405049673,
+          "condition_number_formula": 251.90070405050156,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.01,
+          "trace_scale": 0.6982628582107642,
+          "lambda": 0.006982628582107642,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.016850823823163143,
+            0.043526611781456635,
+            0.07662212963780392,
+            0.19986808460923772,
+            0.259448082905336,
+            0.6858901255943914,
+            1.8494506142059692,
+            2.510307421785616
+          ],
+          "lambda_min": 0.016850823823163143,
+          "lambda_max": 2.510307421785616,
+          "condition_number": 148.97238545304515,
+          "condition_number_formula": 148.97238545304242,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1.0,
+          "trace_scale": 0.6982628582107642,
+          "lambda": 0.6982628582107642,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.7081310534518203,
+            0.7348068414101129,
+            0.7679023592664607,
+            0.8911483142378941,
+            0.9507283125339926,
+            1.3771703552230483,
+            2.540730843834626,
+            3.2015876514142727
+          ],
+          "lambda_min": 0.7081310534518203,
+          "lambda_max": 3.2015876514142727,
+          "condition_number": 4.521179569527383,
+          "condition_number_formula": 4.521179569527385,
+          "cholesky_ok": true,
+          "positive_definite": true
+        }
+      ]
+    },
+    "random_interior": {
+      "p": [
+        -0.18336468074384316,
+        1.0757937597341476,
+        0.5921040871780918,
+        -1.2174679563370514,
+        1.426867054910268,
+        0.7834191059710589,
+        0.8581929158308617,
+        -1.1156591019733624
+      ],
+      "structural": {
+        "n_dof": 14040,
+        "symmetry_error": 4.8409659560090176e-17,
+        "sparse_lu_ok": true,
+        "lambda_min": 0.00010657419943907275,
+        "lambda_max": 749186.1135792445,
+        "eigen_estimate_seconds": 0.5709075999911875,
+        "eigen_estimate_ok": true
+      },
+      "systems": [
+        {
+          "beta": 1e-08,
+          "trace_scale": 0.8476800958395028,
+          "lambda": 8.476800958395029e-09,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.010868820761708657,
+            0.041959570803220124,
+            0.08111100931902401,
+            0.2223918024625286,
+            0.3015184511006859,
+            0.8164718208847502,
+            2.200829529778738,
+            3.106289829419773
+          ],
+          "lambda_min": 0.010868820761708657,
+          "lambda_max": 3.106289829419773,
+          "condition_number": 285.79823860591864,
+          "condition_number_formula": 285.79823860592336,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1e-06,
+          "trace_scale": 0.8476800958395028,
+          "lambda": 8.476800958395028e-07,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.010869659965003888,
+            0.04196041000651492,
+            0.08111184852231895,
+            0.22239264166582362,
+            0.301519290303981,
+            0.8164726600880451,
+            2.2008303689820328,
+            3.1062906686230685
+          ],
+          "lambda_min": 0.010869659965003888,
+          "lambda_max": 3.1062906686230685,
+          "condition_number": 285.77625046451556,
+          "condition_number_formula": 285.7762504645295,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.0001,
+          "trace_scale": 0.8476800958395028,
+          "lambda": 8.476800958395028e-05,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.01095358029449177,
+            0.04204433033600304,
+            0.08119576885180689,
+            0.22247656199531152,
+            0.3016032106334688,
+            0.8165565804175333,
+            2.2009142893115214,
+            3.1063745889525567
+          ],
+          "lambda_min": 0.01095358029449177,
+          "lambda_max": 3.1063745889525567,
+          "condition_number": 283.5944508951708,
+          "condition_number_formula": 283.59445089517857,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 0.01,
+          "trace_scale": 0.8476800958395028,
+          "lambda": 0.008476800958395028,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.019345613243302754,
+            0.05043636328481415,
+            0.08958780180061778,
+            0.23086859494412282,
+            0.30999524358228003,
+            0.8249486133663443,
+            2.2093063222603315,
+            3.114766621901368
+          ],
+          "lambda_min": 0.019345613243302754,
+          "lambda_max": 3.114766621901368,
+          "condition_number": 161.0063523305299,
+          "condition_number_formula": 161.0063523305316,
+          "cholesky_ok": true,
+          "positive_definite": true
+        },
+        {
+          "beta": 1.0,
+          "trace_scale": 0.8476800958395028,
+          "lambda": 0.8476800958395028,
+          "symmetry_error_raw": 0.0,
+          "symmetrized_for_eigen_cholesky": true,
+          "eigenvalues": [
+            0.8585489081244102,
+            0.8896396581659222,
+            0.9287910966817252,
+            1.0700718898252306,
+            1.1491985384633876,
+            1.6641519082474525,
+            3.048509617141439,
+            3.953969916782475
+          ],
+          "lambda_min": 0.8585489081244102,
+          "lambda_max": 3.953969916782475,
+          "condition_number": 4.605410221090765,
+          "condition_number_formula": 4.605410221090765,
+          "cholesky_ok": true,
+          "positive_definite": true
+        }
+      ]
+    }
+  },
+  "seconds": 6.046100000035949
+}

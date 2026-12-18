@@ -1,0 +1,324 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "calculix": "This is Version 2.24",
+    "calculix_executable": "C:/Users/Jonathan Vollrath/AppData/Local/Programs/calculix/ccx.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16
+  },
+  "configuration_checks": [
+    {
+      "item": "length L [mm]",
+      "doc_spec": 300.0,
+      "repo": 300.0,
+      "match": true
+    },
+    {
+      "item": "width W [mm]",
+      "doc_spec": 180.0,
+      "repo": 180.0,
+      "match": true
+    },
+    {
+      "item": "initial thickness h0 [mm]",
+      "doc_spec": 12.0,
+      "repo": 12.0,
+      "match": true
+    },
+    {
+      "item": "E [MPa]",
+      "doc_spec": 70000.0,
+      "repo": 70000.0,
+      "match": true
+    },
+    {
+      "item": "nu",
+      "doc_spec": 0.3,
+      "repo": 0.3,
+      "match": true
+    },
+    {
+      "item": "coefficient bounds",
+      "doc_spec": [
+        0.4166666666666667,
+        2.0
+      ],
+      "repo": [
+        0.4166666667,
+        2.0
+      ],
+      "match": false
+    },
+    {
+      "item": "exact initial volume [mm^3]",
+      "doc_spec": 648000.0,
+      "repo": 648000.0,
+      "match": true
+    },
+    {
+      "item": "degree (x, y)",
+      "doc_spec": [
+        3,
+        3
+      ],
+      "repo": [
+        3,
+        3
+      ],
+      "match": true
+    },
+    {
+      "item": "case1 patch / force / weight",
+      "doc_spec": [
+        [
+          250.0,
+          280.0,
+          20.0,
+          50.0
+        ],
+        -20.0,
+        0.5
+      ],
+      "repo": [
+        [
+          250.0,
+          280.0,
+          20.0,
+          50.0
+        ],
+        -20.0,
+        0.5
+      ],
+      "match": true
+    },
+    {
+      "item": "case2 patch / force / weight",
+      "doc_spec": [
+        [
+          250.0,
+          280.0,
+          130.0,
+          160.0
+        ],
+        -20.0,
+        0.3
+      ],
+      "repo": [
+        [
+          250.0,
+          280.0,
+          130.0,
+          160.0
+        ],
+        -20.0,
+        0.3
+      ],
+      "match": true
+    },
+    {
+      "item": "case3 patch / force / weight",
+      "doc_spec": [
+        [
+          140.0,
+          180.0,
+          95.0,
+          145.0
+        ],
+        -20.0,
+        0.2
+      ],
+      "repo": [
+        [
+          140.0,
+          180.0,
+          95.0,
+          145.0
+        ],
+        -20.0,
+        0.2
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'debug' (nx, ny, z layers)",
+      "doc_spec": [
+        60,
+        36,
+        2
+      ],
+      "repo": [
+        60,
+        36,
+        2
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'standard' (nx, ny, z layers)",
+      "doc_spec": [
+        60,
+        36,
+        4
+      ],
+      "repo": [
+        60,
+        36,
+        4
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'fine' (nx, ny, z layers)",
+      "doc_spec": [
+        120,
+        72,
+        4
+      ],
+      "repo": [
+        120,
+        72,
+        4
+      ],
+      "match": true
+    },
+    {
+      "item": "mesh 'thickness_check' (nx, ny, z layers)",
+      "doc_spec": [
+        120,
+        72,
+        8
+      ],
+      "repo": [
+        120,
+        72,
+        8
+      ],
+      "match": true
+    }
+  ],
+  "configuration_all_match": false,
+  "m_values": [
+    6,
+    8,
+    12,
+    16
+  ],
+  "mesh_levels": [
+    "fine",
+    "standard",
+    "thickness_check"
+  ],
+  "inputs": {
+    "control_points": {
+      "6": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\control_points_m6.csv",
+      "8": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\control_points_m8.csv",
+      "12": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\control_points_m12.csv",
+      "16": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\control_points_m16.csv"
+    },
+    "design_maps": {
+      "6": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\design_map_m6.json",
+      "8": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\design_map_m8.json",
+      "12": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\design_map_m12.json",
+      "16": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\design_map_m16.json"
+    },
+    "reference_meshes": {
+      "fine": {
+        "path": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\reference_mesh_fine.npz",
+        "nx": 120,
+        "ny": 72,
+        "n_z": 4,
+        "nodes": 44165,
+        "wedges": 69120,
+        "nominal_wedges": 69120,
+        "nominal_nodes": 44165,
+        "min_orientation": 6.249999999999893,
+        "patches": {
+          "case1": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 169,
+            "total_force_check": -20.0
+          },
+          "case2": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 169,
+            "total_force_check": -20.0
+          },
+          "case3": {
+            "area": 2000.0,
+            "force_z": -20.0,
+            "loaded_nodes": 357,
+            "total_force_check": -20.0
+          }
+        }
+      },
+      "standard": {
+        "path": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\reference_mesh_standard.npz",
+        "nx": 60,
+        "ny": 36,
+        "n_z": 4,
+        "nodes": 11285,
+        "wedges": 17280,
+        "nominal_wedges": 17280,
+        "nominal_nodes": 11285,
+        "min_orientation": 24.999999999999716,
+        "patches": {
+          "case1": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 49,
+            "total_force_check": -19.999999999999996
+          },
+          "case2": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 49,
+            "total_force_check": -19.999999999999996
+          },
+          "case3": {
+            "area": 2000.0,
+            "force_z": -20.0,
+            "loaded_nodes": 99,
+            "total_force_check": -20.000000000000004
+          }
+        }
+      },
+      "thickness_check": {
+        "path": "C:\\Users\\Jonathan Vollrath\\OneDrive - Georgia Institute of Technology\\Desktop\\Projects\\shank-strut-bspline-mdo\\experiments\\experiment_03\\gen\\reference_mesh_thickness_check.npz",
+        "nx": 120,
+        "ny": 72,
+        "n_z": 8,
+        "nodes": 79497,
+        "wedges": 138240,
+        "nominal_wedges": 138240,
+        "nominal_nodes": 79497,
+        "min_orientation": 6.249999999999893,
+        "patches": {
+          "case1": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 169,
+            "total_force_check": -20.0
+          },
+          "case2": {
+            "area": 900.0,
+            "force_z": -20.0,
+            "loaded_nodes": 169,
+            "total_force_check": -20.0
+          },
+          "case3": {
+            "area": 2000.0,
+            "force_z": -20.0,
+            "loaded_nodes": 357,
+            "total_force_check": -20.0
+          }
+        }
+      }
+    }
+  },
+  "seconds": 0.9520407999953022
+}

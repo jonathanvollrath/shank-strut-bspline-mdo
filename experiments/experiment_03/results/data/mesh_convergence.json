@@ -1,0 +1,60 @@
+{
+  "m": 6,
+  "levels": [
+    "standard",
+    "fine",
+    "thickness_check"
+  ],
+  "rows": [
+    {
+      "design": "uniform",
+      "J_standard": 1.14034952461594,
+      "J_fine": 1.15876984884441,
+      "J_thickness_check": 1.1679240781018736,
+      "J_relative_change": 0.024180790968646556,
+      "max_directional_derivative_relative_change": 0.014609477500327863,
+      "max_abs_gv_coarse": 0.09303773037676176,
+      "mesh_volume_standard": 647999.9999999998,
+      "mesh_volume_fine": 647999.9999999998,
+      "mesh_volume_thickness_check": 647999.9999999998
+    },
+    {
+      "design": "final_newton_cholesky",
+      "J_standard": 0.6151147316852313,
+      "J_fine": 0.6257889381432156,
+      "J_thickness_check": 0.6302330671999197,
+      "J_relative_change": 0.02457807419644883,
+      "max_directional_derivative_relative_change": 0.025928231061116247,
+      "max_abs_gv_coarse": 0.03808233516738875,
+      "mesh_volume_standard": 648026.5576662151,
+      "mesh_volume_fine": 648006.6197105625,
+      "mesh_volume_thickness_check": 648006.6197105625
+    },
+    {
+      "design": "final_pgd",
+      "J_standard": 0.47679133830341175,
+      "J_fine": 0.48924346066881735,
+      "J_thickness_check": 0.49243746260574883,
+      "J_relative_change": 0.032815454152358134,
+      "max_directional_derivative_relative_change": 11.187691400071127,
+      "max_abs_gv_coarse": 0.016274949677563263,
+      "mesh_volume_standard": 647666.7955216009,
+      "mesh_volume_fine": 647916.6957384048,
+      "mesh_volume_thickness_check": 647916.6957384048
+    },
+    {
+      "design": "plate_reference",
+      "J_standard": 0.47033811789097973,
+      "J_fine": 0.4807759282709893,
+      "J_thickness_check": 0.48394053349866056,
+      "J_relative_change": 0.028920504399419632,
+      "max_directional_derivative_relative_change": 0.5774635101300625,
+      "max_abs_gv_coarse": 0.019068542706973765,
+      "mesh_volume_standard": 647867.1841122168,
+      "mesh_volume_fine": 647966.7960280541,
+      "mesh_volume_thickness_check": 647966.7960280541
+    }
+  ],
+  "target": "J change < 2%, directional derivative < 5%",
+  "seconds": 1250.6224957999948
+}

@@ -1,0 +1,837 @@
+{
+  "case": "A",
+  "beta": 0.0001,
+  "beta_values": [
+    1e-08,
+    1e-06,
+    0.0001,
+    0.01,
+    1.0
+  ],
+  "tolerances": [
+    0.0001,
+    1e-06,
+    1e-08,
+    1e-10
+  ],
+  "baseline_tolerance": 1e-08,
+  "configs": {
+    "initial": {
+      "p": [
+        0.0
+      ],
+      "compliance": 2.34953343467936,
+      "lambda": 0.0019202151576915496,
+      "hessian_scale": 19.202151576915494,
+      "KZ_solve_residual": 1.2353321435956664e-12,
+      "direct": {
+        "factorization_seconds": 9.489996591582894e-05,
+        "solve_seconds": 4.810001701116562e-05,
+        "true_relative_residual": 0.0,
+        "dp": [
+          0.03642983699467441
+        ]
+      },
+      "condition_number": 1.0,
+      "explicit_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            1.586936981611697e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            1.586936981611697e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            1.586936981611697e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ],
+          "condition_number": 1.0,
+          "theoretical_bound": [
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            1.586936981611697e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "matrix_free_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.332567661384564e-15,
+          "relative_solution_error": 3.2380379957139893e-15,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.238037995713989e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.332567661384564e-15,
+          "relative_solution_error": 3.2380379957139893e-15,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.238037995713989e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.332567661384564e-15,
+          "relative_solution_error": 3.2380379957139893e-15,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.238037995713989e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.332567661384564e-15,
+          "relative_solution_error": 3.2380379957139893e-15,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.238037995713989e-15
+          ],
+          "inner_rhs_solves": 2
+        }
+      ],
+      "matrix_free_equivalence": {
+        "n_vectors": 12,
+        "seed": 42,
+        "errors": [
+          4.8569102314600634e-15,
+          2.668280265317015e-15,
+          2.0953827244789566e-15,
+          7.867526160445256e-16,
+          8.723476837382118e-15,
+          2.8413584581860784e-16,
+          5.788402827638535e-15,
+          2.047455965637291e-15,
+          1.8925196404115305e-15,
+          1.5180760599848928e-15,
+          8.414753869491129e-16,
+          8.324755667791546e-16
+        ],
+        "max_error": 8.723476837382118e-15,
+        "median_error": 1.9699878030244106e-15
+      }
+    },
+    "perturbed_minus": {
+      "p": [
+        -1.0
+      ],
+      "compliance": 3.214961334705598,
+      "lambda": 0.0039882213169647384,
+      "hessian_scale": 39.88221316964738,
+      "KZ_solve_residual": 1.3294303170966777e-12,
+      "direct": {
+        "factorization_seconds": 0.00010850001126527786,
+        "solve_seconds": 6.150000263005495e-05,
+        "true_relative_residual": 2.089340887374232e-16,
+        "dp": [
+          0.026644541080928015
+        ]
+      },
+      "condition_number": 1.0,
+      "explicit_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 2.6042459815057735e-16,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            2.6042459815057735e-16
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 2.6042459815057735e-16,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            2.6042459815057735e-16
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 2.6042459815057735e-16,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            2.6042459815057735e-16
+          ],
+          "condition_number": 1.0,
+          "theoretical_bound": [
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 2.6042459815057735e-16,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            2.6042459815057735e-16
+          ]
+        }
+      ],
+      "matrix_free_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 4.178681774748464e-15,
+          "relative_solution_error": 4.036581271333949e-15,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            4.036581271333948e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 4.178681774748464e-15,
+          "relative_solution_error": 4.036581271333949e-15,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            4.036581271333948e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 4.178681774748464e-15,
+          "relative_solution_error": 4.036581271333949e-15,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            4.036581271333948e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 4.178681774748464e-15,
+          "relative_solution_error": 4.036581271333949e-15,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            4.036581271333948e-15
+          ],
+          "inner_rhs_solves": 2
+        }
+      ],
+      "matrix_free_equivalence": {
+        "n_vectors": 12,
+        "seed": 42,
+        "errors": [
+          4.3846203160441566e-15,
+          3.5971630080261e-15,
+          3.798088278277864e-15,
+          2.8409925978580075e-15,
+          2.7391995927224253e-15,
+          5.745739871022158e-15,
+          2.7869513663086447e-15,
+          1.1266192312559455e-15,
+          6.792540016219957e-15,
+          2.5059787058559113e-15,
+          2.025732355888632e-16,
+          6.2984949292388054e-15
+        ],
+        "max_error": 6.792540016219957e-15,
+        "median_error": 3.219077802942054e-15
+      }
+    },
+    "perturbed_plus": {
+      "p": [
+        1.0
+      ],
+      "compliance": 1.768877617415603,
+      "lambda": 0.0009912284834767001,
+      "hessian_scale": 9.912284834767,
+      "KZ_solve_residual": 1.186449518384613e-12,
+      "direct": {
+        "factorization_seconds": 5.719996988773346e-05,
+        "solve_seconds": 2.19999928958714e-05,
+        "true_relative_residual": 0.0,
+        "dp": [
+          0.04832417911164718
+        ]
+      },
+      "condition_number": 1.0,
+      "explicit_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ],
+          "condition_number": 1.0,
+          "theoretical_bound": [
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 0.0,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "matrix_free_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.1286884033436195e-15,
+          "relative_solution_error": 3.1589913929684463e-15,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.1589913929684463e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.1286884033436195e-15,
+          "relative_solution_error": 3.1589913929684463e-15,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.1589913929684463e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.1286884033436195e-15,
+          "relative_solution_error": 3.1589913929684463e-15,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.1589913929684463e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 3.1286884033436195e-15,
+          "relative_solution_error": 3.1589913929684463e-15,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            1.158773482719859e-16
+          ],
+          "energy_norm_history": [
+            1.0,
+            3.1589913929684463e-15
+          ],
+          "inner_rhs_solves": 2
+        }
+      ],
+      "matrix_free_equivalence": {
+        "n_vectors": 12,
+        "seed": 42,
+        "errors": [
+          6.32156602991361e-15,
+          2.7568065531288244e-15,
+          2.268371401508153e-15,
+          4.572308979812593e-15,
+          2.3879281628791e-15,
+          1.7888977092646077e-15,
+          8.760419388776045e-16,
+          4.957933571144107e-15,
+          4.4994310287584714e-15,
+          6.30177467982662e-16,
+          2.852696612953569e-15,
+          1.8430603794139792e-15
+        ],
+        "max_error": 6.32156602991361e-15,
+        "median_error": 2.5723673580039623e-15
+      }
+    },
+    "random_interior": {
+      "p": [
+        0.82186814566789
+      ],
+      "compliance": 1.85703408353092,
+      "lambda": 0.0011101043417659777,
+      "hessian_scale": 11.101043417659778,
+      "KZ_solve_residual": 1.2187342420712553e-12,
+      "direct": {
+        "factorization_seconds": 7.680000271648169e-05,
+        "solve_seconds": 4.169996827840805e-05,
+        "true_relative_residual": 2.1719172395835192e-16,
+        "dp": [
+          0.046042588204032724
+        ]
+      },
+      "condition_number": 1.0,
+      "explicit_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 1.507059914433627e-16,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-16
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 1.507059914433627e-16,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-16
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 1.507059914433627e-16,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-16
+          ],
+          "condition_number": 1.0,
+          "theoretical_bound": [
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 0.0,
+          "relative_solution_error": 1.507059914433627e-16,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-16
+          ]
+        }
+      ],
+      "matrix_free_runs": [
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 1.7375337916668153e-15,
+          "relative_solution_error": 1.5070599144336272e-15,
+          "tolerance": 0.0001,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 1.7375337916668153e-15,
+          "relative_solution_error": 1.5070599144336272e-15,
+          "tolerance": 1e-06,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 1.7375337916668153e-15,
+          "relative_solution_error": 1.5070599144336272e-15,
+          "tolerance": 1e-08,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-15
+          ],
+          "inner_rhs_solves": 2
+        },
+        {
+          "iterations": 1,
+          "matvecs": 2,
+          "converged": true,
+          "true_relative_residual": 1.7375337916668153e-15,
+          "relative_solution_error": 1.5070599144336272e-15,
+          "tolerance": 1e-10,
+          "recursive_history": [
+            1.0,
+            0.0
+          ],
+          "energy_norm_history": [
+            1.0,
+            1.507059914433627e-15
+          ],
+          "inner_rhs_solves": 2
+        }
+      ],
+      "matrix_free_equivalence": {
+        "n_vectors": 12,
+        "seed": 42,
+        "errors": [
+          8.138753300826235e-15,
+          3.2308409330208364e-15,
+          2.132065437628779e-16,
+          3.232123165703789e-15,
+          3.4443491738877473e-15,
+          4.423383854213201e-15,
+          7.822307236040838e-16,
+          3.0356652062878375e-15,
+          1.4880029999399814e-16,
+          3.751298158249007e-15,
+          1.2736073678347928e-15,
+          6.994206736665001e-15
+        ],
+        "max_error": 8.138753300826235e-15,
+        "median_error": 3.2314820493623127e-15
+      }
+    }
+  },
+  "timing": {
+    "beta": 0.0001,
+    "tolerance": 1e-08,
+    "lambda": 0.0019202151576915496,
+    "scale": 19.202151576915494,
+    "warmup": 2,
+    "repeats": 7,
+    "common_setup": {
+      "median_seconds": 0.4420900999684818,
+      "min_seconds": 0.3371548000141047,
+      "max_seconds": 0.5939863999956287,
+      "std_seconds": 0.08117242741814747,
+      "samples": [
+        0.3371548000141047,
+        0.46116710000205785,
+        0.4075081000337377,
+        0.41041340003721416,
+        0.5860883999848738,
+        0.5939863999956287,
+        0.3880234999815002,
+        0.4542549999896437,
+        0.4420900999684818
+      ]
+    },
+    "explicit_hessian_setup": {
+      "median_seconds": 0.00515439995797351,
+      "min_seconds": 0.003984800016041845,
+      "max_seconds": 0.010105599998496473,
+      "std_seconds": 0.001905645342826952,
+      "samples": [
+        0.006448899977840483,
+        0.005429700016975403,
+        0.00515439995797351,
+        0.010105599998496473,
+        0.004406800027936697,
+        0.003984800016041845,
+        0.004979999968782067
+      ]
+    },
+    "direct_factorization_seconds": 0.00013260002015158534,
+    "direct_solve_seconds": 5.560001591220498e-05,
+    "direct_total_timing": {
+      "median_seconds": 6.049999501556158e-05,
+      "min_seconds": 5.590001819655299e-05,
+      "max_seconds": 8.710002293810248e-05,
+      "std_seconds": 1.0042897998920864e-05,
+      "samples": [
+        6.539997411891818e-05,
+        6.210000719875097e-05,
+        5.590001819655299e-05,
+        5.719996988773346e-05,
+        6.049999501556158e-05,
+        8.710002293810248e-05,
+        5.7399971410632133e-05
+      ]
+    },
+    "explicit_cg_timing": {
+      "median_seconds": 4.9499969463795424e-05,
+      "min_seconds": 4.7600013203918934e-05,
+      "max_seconds": 7.050001295283437e-05,
+      "std_seconds": 7.474668462416509e-06,
+      "samples": [
+        7.050001295283437e-05,
+        5.139998393133283e-05,
+        4.7600013203918934e-05,
+        4.959997022524476e-05,
+        4.9200025387108326e-05,
+        4.9499969463795424e-05,
+        4.880002234131098e-05
+      ]
+    },
+    "explicit_cg_iterations": 1,
+    "matrix_free_timing": {
+      "median_seconds": 0.00553530000615865,
+      "min_seconds": 0.005103899980895221,
+      "max_seconds": 0.006189699983224273,
+      "std_seconds": 0.0003767677518941609,
+      "samples": [
+        0.00613540003541857,
+        0.005336900008842349,
+        0.005408400029409677,
+        0.006189699983224273,
+        0.005694999999832362,
+        0.00553530000615865,
+        0.005103899980895221
+      ]
+    },
+    "matrix_free_iterations": 1,
+    "matrix_free_matvecs": 2,
+    "matrix_free_inner_rhs_solves": 2,
+    "model_stats_during_benchmark": {
+      "evaluations": 62,
+      "stiffness_assemblies": 75,
+      "stiffness_factorizations": 70,
+      "batched_rhs_solves": 104,
+      "rhs_columns": 104,
+      "derivative_passes": 67,
+      "cache_hits": 254
+    }
+  },
+  "seconds": 5.971164999995381
+}

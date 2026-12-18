@@ -1,0 +1,180 @@
+method: newton_cholesky
+method_title: Newton-Cholesky
+mesh_level: standard
+mesh_nx_ny_nz:
+- 60
+- 36
+- 4
+m: 6
+n: 36
+seed_label: uniform
+options:
+  beta: 0.0001
+  lambda_floor: 1.0e-12
+  trace_policy: probe
+  probe_count: 16
+  probe_seed: 2026
+  armijo_c1: 0.0001
+  residual_tolerance: 1.0e-07
+  equality_tolerance: 1.0e-10
+  max_accepted_steps: 200
+  max_objective_evaluations: 10000
+  max_wall_seconds: 3600.0
+  cg_rel_tol: 1.0e-08
+  cg_abs_tol: 1.0e-12
+  preconditioner: none
+experiment_config:
+  experiment:
+    name: experiment_03_multiload_bspline_plate
+    seed: 2026
+  physics:
+    length_mm: 300.0
+    width_mm: 180.0
+    initial_thickness_mm: 12.0
+    youngs_modulus_mpa: 70000.0
+    poissons_ratio: 0.3
+    coefficient_bounds:
+    - 0.4166666667
+    - 2.0
+    reference_volume_mm3: 648000.0
+    degree_x: 3
+    degree_y: 3
+  loads:
+  - name: case1
+    patch:
+    - 250
+    - 280
+    - 20
+    - 50
+    force_z: -20.0
+    weight: 0.5
+  - name: case2
+    patch:
+    - 250
+    - 280
+    - 130
+    - 160
+    force_z: -20.0
+    weight: 0.3
+  - name: case3
+    patch:
+    - 140
+    - 180
+    - 95
+    - 145
+    force_z: -20.0
+    weight: 0.2
+  mesh:
+    debug:
+    - 60
+    - 36
+    - 2
+    standard:
+    - 60
+    - 36
+    - 4
+    fine:
+    - 120
+    - 72
+    - 4
+    thickness_check:
+    - 120
+    - 72
+    - 8
+  production:
+    runs:
+    - m: 6
+      mesh: standard
+    - m: 8
+      mesh: standard
+    - m: 12
+      mesh: standard
+    - m: 16
+      mesh: standard
+    methods:
+    - pgd
+    - bb_pgd
+    - newton_cholesky
+    - newton_cg_explicit
+    - newton_cg_matrix_free
+    budgets:
+      6: 200
+      8: 150
+      12: 100
+      16: 75
+    wall_seconds: 3600
+    ccx_checkpoints:
+    - final
+  multistart:
+    m: 8
+    mesh: standard
+    starts:
+    - rand2026
+    - rand2027
+    - rand2028
+    - smooth
+    budget: 150
+    wall_seconds: 1800
+  verification:
+    mesh: standard
+    m: 6
+    fd_eps:
+    - 0.001
+    - 0.0001
+    - 1.0e-05
+    - 1.0e-06
+    - 1.0e-07
+    tangent_directions: 10
+    hessian_check_vectors: 10
+    stiffness_fd_eps: 1.0e-05
+    qp_problems: 15
+  meshconv:
+    m: 6
+    levels:
+    - standard
+    - fine
+    - thickness_check
+  replay:
+    ms:
+    - 6
+    - 8
+    - 12
+    - 16
+    repeats: 3
+  sweeps:
+    m: 8
+    mesh: standard
+    budget: 100
+    beta_values:
+    - 1.0e-06
+    - 0.0001
+    - 0.01
+    cg_tolerances:
+    - 0.001
+    - 1.0e-05
+    - 1.0e-08
+    trace_probe_counts:
+    - 8
+    - 16
+    - 32
+    - 64
+  options:
+    beta: 0.0001
+    lambda_floor: 1.0e-12
+    trace_policy: probe
+    probe_count: 16
+    probe_seed: 2026
+    armijo_c1: 0.0001
+    residual_tolerance: 1.0e-07
+    equality_tolerance: 1.0e-10
+    max_accepted_steps: 2000
+    max_objective_evaluations: 10000
+    max_wall_seconds: 7200.0
+    cg_rel_tol: 1.0e-08
+    cg_abs_tol: 1.0e-12
+    preconditioner: none
+  scenario:
+    ccx_executable: null
+    ccx_timeout: 900
+    material:
+      name: ALUMINUM
